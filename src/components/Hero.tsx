@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, Linkedin, Github, Copy, Check } from 'lucide-react';
+import { Mail, Linkedin, Github, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import { PROFILE } from '../data/profile';
 import { PhotoCollage } from './PhotoCollage';
@@ -17,73 +17,49 @@ export function Hero({ onNavigate }: HeroProps) {
   };
 
   return (
-    <section id="top" className="hero container no-print">
+    <section id="top" className="hero container">
       <div className="hero-top fade-up">
-        <div className="hero-badges mono">
-          <span className="incoming-pill">
-            <span className="pulse-dot" />
-            {PROFILE.incomingBadge}
-          </span>
-          <span className="meta-pill">Georgia Tech · CompE ’28</span>
-          <span className="meta-pill">GPA 3.8</span>
-          <span className="meta-pill">{PROFILE.location}</span>
-        </div>
+        <h1 className="hero-name">{PROFILE.name}</h1>
+        <p className="hero-italic">{PROFILE.italicTagline}</p>
+        <p className="hero-sub">{PROFILE.shortBio}</p>
 
-        <h1 className="hero-headline">{PROFILE.headline}</h1>
-
-        <p className="hero-intro">{PROFILE.intro}</p>
-
-        <div className="hero-actions-row">
+        <div className="hero-links-row">
+          <a href={`mailto:${PROFILE.contact.email}`} className="text-link">
+            <Mail size={14} /> {PROFILE.contact.email}
+          </a>
           <button
-            className="btn-primary"
-            onClick={() => onNavigate('projects')}
+            onClick={handleCopyEmail}
+            className="copy-mini"
+            title="Copy email"
+            aria-label="Copy email address"
           >
-            See my work <ArrowRight size={15} />
+            {copied ? <Check size={13} /> : <Copy size={13} />}
           </button>
-          <button
-            className="btn-secondary"
-            onClick={() => onNavigate('resume')}
+          <span className="link-dot" aria-hidden="true">·</span>
+          <a
+            href={PROFILE.contact.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="text-link"
           >
-            1-Page Resume
+            <Linkedin size={14} /> LinkedIn
+          </a>
+          <span className="link-dot" aria-hidden="true">·</span>
+          <a
+            href={PROFILE.contact.github}
+            target="_blank"
+            rel="noreferrer"
+            className="text-link"
+          >
+            <Github size={14} /> GitHub
+          </a>
+          <span className="link-dot" aria-hidden="true">·</span>
+          <button className="text-link link-accent" onClick={() => onNavigate('resume')}>
+            Resume ↓
           </button>
-
-          <div className="hero-socials">
-            <a
-              href={`mailto:${PROFILE.contact.email}`}
-              className="social-chip"
-              title={PROFILE.contact.email}
-            >
-              <Mail size={14} /> Email
-            </a>
-            <button
-              onClick={handleCopyEmail}
-              className="social-icon-btn"
-              title="Copy email"
-              aria-label="Copy email address"
-            >
-              {copied ? <Check size={13} /> : <Copy size={13} />}
-            </button>
-            <a
-              href={PROFILE.contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="social-chip"
-            >
-              <Linkedin size={14} /> LinkedIn
-            </a>
-            <a
-              href={PROFILE.contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="social-chip"
-            >
-              <Github size={14} /> GitHub
-            </a>
-          </div>
         </div>
       </div>
 
-      {/* Real personality-forward polaroids brought right up to the fold! */}
       <div className="hero-gallery fade-up delay-1">
         <PhotoCollage />
       </div>

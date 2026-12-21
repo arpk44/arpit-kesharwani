@@ -1,4 +1,4 @@
-import { Moon, Sun, ArrowUpRight } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 interface NavbarProps {
@@ -9,8 +9,8 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'projects', label: 'Work' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Work' },
   { id: 'life', label: 'Life' },
   { id: 'resume', label: 'Resume' },
 ];
@@ -22,14 +22,13 @@ export function Navbar({
   onNavigate,
 }: NavbarProps) {
   return (
-    <header className="navbar no-print">
+    <header className="navbar">
       <div className="navbar-inner container">
         <button
           className="brand-btn"
           onClick={() => onNavigate('top')}
           aria-label="Scroll to top"
         >
-          <span className="brand-mark">{PROFILE.monogram}</span>
           <span className="brand-name">{PROFILE.name}</span>
         </button>
 
@@ -49,16 +48,10 @@ export function Navbar({
           <button
             className="icon-toggle"
             onClick={onToggleTheme}
-            title={theme === 'light' ? 'Switch to Dark mode' : 'Switch to Light mode'}
-            aria-label="Toggle theme"
+            title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+            aria-label="Toggle color theme"
           >
             {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
-          </button>
-          <button
-            className="nav-cta"
-            onClick={() => onNavigate('contact')}
-          >
-            Say hi <ArrowUpRight size={13} />
           </button>
         </div>
       </div>

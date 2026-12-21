@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
-  Award,
   Check,
   ChevronDown,
   Copy,
@@ -24,6 +23,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeSection } from './components/ResumeSection';
+import { CertLogo, OrgLogo } from './components/BrandLogos';
 
 const TRACK_FILTERS: { id: TrackId | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -32,11 +32,11 @@ const TRACK_FILTERS: { id: TrackId | 'all'; label: string }[] = [
   { id: 'ai', label: 'AI & Data' },
 ];
 
-const SECTION_IDS = ['projects', 'experience', 'life', 'resume', 'contact'];
+const SECTION_IDS = ['experience', 'projects', 'life', 'resume', 'contact'];
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [activeSection, setActiveSection] = useState('projects');
+  const [activeSection, setActiveSection] = useState('experience');
   const [activeTrack, setActiveTrack] = useState<TrackId | 'all'>('all');
   const [expandedExp, setExpandedExp] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -120,8 +120,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="ambient-grid no-print" aria-hidden="true" />
-
       <Navbar
         activeSection={activeSection}
         theme={theme}
@@ -132,125 +130,30 @@ export default function App() {
       <main>
         <Hero onNavigate={navigateTo} />
 
-        {/* 01 · SELECTED WORK */}
-        <section id="projects" className="section container no-print">
+        {/* EXPERIENCE & LEADERSHIP — Flat hairline editorial index with REAL logos */}
+        <section id="experience" className="section container">
           <div className="section-head">
-            <div>
-              <span className="section-kicker mono">01 · SELECTED WORK</span>
-              <h2 className="section-title">Things I’ve built &amp; shipped.</h2>
-            </div>
-
-            <div className="filter-row compact" role="group" aria-label="Filter projects">
-              {TRACK_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  className={`filter-pill ${activeTrack === f.id ? 'is-active' : ''}`}
-                  onClick={() => setActiveTrack(f.id)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="projects-grid">
-            {filteredProjects.map((project) => (
-              <button
-                key={project.id}
-                className="project-card"
-                onClick={() => setSelectedProject(project)}
-              >
-                <div className="pc-top mono">
-                  <span className="pc-badge">{project.diagramLabel}</span>
-                  <span className="pc-date">{project.date}</span>
-                </div>
-
-                <div className="pc-main">
-                  <div className="pc-title-line">
-                    <h3 className="pc-title">{project.title}</h3>
-                    {project.privateCoursework && (
-                      <span className="private-tag mono" title="Source stays private per honor code">
-                        <Lock size={10} /> COURSE
-                      </span>
-                    )}
-                  </div>
-                  <p className="pc-subtitle">{project.subtitle}</p>
-                </div>
-
-                <div className="pc-metrics">
-                  {project.metrics.slice(0, 2).map((m) => (
-                    <div key={m.label} className="pc-metric">
-                      <span className="pc-metric-val">{m.value}</span>
-                      <span className="pc-metric-lbl mono">{m.label}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pc-bottom">
-                  <span className="pc-stack mono">
-                    {project.stack.slice(0, 3).join(' · ')}
-                  </span>
-                  <span className="pc-open">
-                    {project.demoType ? 'Try demo' : 'Read more'}{' '}
-                    <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* 02 · EXPERIENCE & LEADERSHIP (unified, zero repetition!) */}
-        <section id="experience" className="section container no-print">
-          <div className="section-head">
-            <div>
-              <span className="section-kicker mono">02 · EXPERIENCE &amp; LEADERSHIP</span>
-              <h2 className="section-title">Where I’ve contributed.</h2>
-            </div>
-            <span className="section-aside mono">CLICK ANY ROW FOR DETAILS</span>
+            <h2 className="section-title">Experience</h2>
+            <span className="section-note mono">Work, research &amp; leadership</span>
           </div>
 
           <div className="exp-list">
             {EXPERIENCES.map((exp) => {
               const isOpen = expandedExp === exp.id;
               return (
-                <article
-                  key={exp.id}
-                  className={`exp-row ${isOpen ? 'is-open' : ''}`}
-                >
+                <article key={exp.id} className={`exp-row ${isOpen ? 'is-open' : ''}`}>
                   <button
                     className="exp-trigger"
                     onClick={() => setExpandedExp(isOpen ? null : exp.id)}
                     aria-expanded={isOpen}
                   >
                     <div className="exp-left">
-                      <span
-                        className={`exp-code mono ${
-                          exp.kind === 'leadership' ? 'code-lead' : ''
-                        }`}
-                      >
-                        {exp.shortCode}
-                      </span>
+                      <OrgLogo id={exp.id} />
                       <div className="exp-copy">
                         <div className="exp-name-line">
                           <h3 className="exp-company">{exp.company}</h3>
-                          {exp.status === 'incoming' && (
-                            <span className="status-badge mono status-incoming">
-                              INCOMING
-                            </span>
-                          )}
-                          {exp.status === 'current' && (
-                            <span className="status-badge mono status-current">
-                              NOW
-                            </span>
-                          )}
-                          {exp.kind === 'leadership' && (
-                            <span className="status-badge mono status-lead">
-                              LEADERSHIP
-                            </span>
-                          )}
+                          <span className="exp-role-inline">{exp.role}</span>
                         </div>
-                        <p className="exp-role">{exp.role}</p>
                         <p className="exp-impact">{exp.impact}</p>
                       </div>
                     </div>
@@ -258,7 +161,7 @@ export default function App() {
                     <div className="exp-right mono">
                       <span>{exp.dates}</span>
                       <ChevronDown
-                        size={16}
+                        size={15}
                         className={`exp-chevron ${isOpen ? 'is-rotated' : ''}`}
                       />
                     </div>
@@ -271,13 +174,6 @@ export default function App() {
                           <li key={b}>{b}</li>
                         ))}
                       </ul>
-                      <div className="tag-row">
-                        {exp.tags.map((t) => (
-                          <span key={t} className="tag mono">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   )}
                 </article>
@@ -286,105 +182,127 @@ export default function App() {
           </div>
         </section>
 
-        {/* 03 · LIFE & CREDENTIALS */}
-        <section id="life" className="section container no-print">
+        {/* SELECTED WORK */}
+        <section id="projects" className="section container">
           <div className="section-head">
-            <div>
-              <span className="section-kicker mono">03 · OUTSIDE THE IDE</span>
-              <h2 className="section-title">What keeps me energized.</h2>
+            <h2 className="section-title">Selected Work</h2>
+            <div className="filter-tabs" role="group" aria-label="Filter projects">
+              {TRACK_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  className={`filter-tab ${activeTrack === f.id ? 'is-active' : ''}`}
+                  onClick={() => setActiveTrack(f.id)}
+                >
+                  {f.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="hobbies-grid">
+          <div className="projects-list">
+            {filteredProjects.map((project) => (
+              <button
+                key={project.id}
+                className="project-row"
+                onClick={() => setSelectedProject(project)}
+              >
+                <div className="pr-left">
+                  <div className="pr-title-line">
+                    <h3 className="pr-title">{project.title}</h3>
+                    <span className="pr-cat">{project.diagramLabel}</span>
+                    {project.privateCoursework && (
+                      <span className="pr-lock" title="Coursework code stays private">
+                        <Lock size={11} />
+                      </span>
+                    )}
+                  </div>
+                  <p className="pr-sub">{project.subtitle}</p>
+                </div>
+
+                <div className="pr-right">
+                  <span className="pr-meta mono">{project.stack.slice(0, 2).join(' · ')}</span>
+                  <span className="pr-open">
+                    {project.demoType ? 'Demo' : 'View'} <ArrowUpRight size={14} />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* LIFE & CERTIFICATIONS */}
+        <section id="life" className="section container">
+          <div className="section-head">
+            <h2 className="section-title">Outside the screen</h2>
+          </div>
+
+          <div className="hobbies-line">
             {HOBBIES.map((h) => (
-              <div key={h.id} className="hobby-card">
-                <span className="hobby-tag mono">{h.tag}</span>
+              <div key={h.id} className="hobby-col">
                 <h3 className="hobby-title">{h.title}</h3>
                 <p className="hobby-note">{h.note}</p>
               </div>
             ))}
           </div>
 
-          <div className="focus-strip">
-            <span className="fs-label mono">FOCUS AREAS</span>
-            <div className="tag-row">
-              {PROFILE.focusAreas.map((area) => (
-                <span key={area} className="focus-chip">
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="creds-strip">
-            <span className="fs-label mono">
-              <Award size={13} /> CERTIFICATIONS
-            </span>
-            <div className="creds-row">
+          <div className="certs-block">
+            <span className="certs-heading mono">CERTIFICATIONS</span>
+            <div className="certs-grid">
               {CERTIFICATIONS.map((c) => (
-                <span key={c.name} className="cred-pill">
-                  <strong>{c.issuer}</strong> · {c.name}
-                </span>
+                <div key={c.name} className="cert-item">
+                  <div className="cert-logo-box">
+                    <CertLogo issuer={c.issuer} />
+                  </div>
+                  <div className="cert-meta">
+                    <span className="cert-name">{c.name}</span>
+                    <span className="cert-issuer">{c.issuer}</span>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 04 · RESUME */}
+        {/* ACTUAL UPLOADED RESUME PDF */}
         <ResumeSection />
 
-        {/* CONTACT & FOOTER */}
-        <section id="contact" className="section contact-section container no-print">
-          <div className="contact-banner">
-            <div>
-              <span className="section-kicker mono">GET IN TOUCH</span>
-              <h2 className="contact-title">
-                Let’s build something worth talking about.
-              </h2>
-              <p className="contact-sub">
-                Open to conversations about internships, engineering, cybersecurity,
-                consulting — or a solid concert rec.
-              </p>
-            </div>
-
-            <div className="contact-links">
-              <div className="contact-email-row">
-                <a href={`mailto:${PROFILE.contact.email}`} className="contact-btn-main">
-                  <Mail size={15} /> {PROFILE.contact.email}
-                </a>
-                <button className="contact-copy" onClick={copyEmail} aria-label="Copy email">
-                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-                </button>
-              </div>
-              <div className="contact-row-sub">
-                <a
-                  href={PROFILE.contact.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-chip"
-                >
-                  <Linkedin size={14} /> LinkedIn <ArrowUpRight size={12} />
-                </a>
-                <a
-                  href={PROFILE.contact.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-chip"
-                >
-                  <Github size={14} /> GitHub <ArrowUpRight size={12} />
-                </a>
-                <a href={PROFILE.contact.phoneHref} className="contact-chip">
-                  <Phone size={14} /> {PROFILE.contact.phone}
-                </a>
-              </div>
+        {/* FOOTER / CONTACT */}
+        <footer id="contact" className="footer-wrap container">
+          <div className="footer-cta">
+            <h2 className="footer-title">Say hello.</h2>
+            <div className="footer-links">
+              <a href={`mailto:${PROFILE.contact.email}`} className="text-link">
+                <Mail size={14} /> {PROFILE.contact.email}
+              </a>
+              <button onClick={copyEmail} className="copy-mini" aria-label="Copy email">
+                {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
+              </button>
+              <a
+                href={PROFILE.contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                <Linkedin size={14} /> LinkedIn
+              </a>
+              <a
+                href={PROFILE.contact.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                <Github size={14} /> GitHub
+              </a>
+              <a href={PROFILE.contact.phoneHref} className="text-link">
+                <Phone size={14} /> {PROFILE.contact.phone}
+              </a>
             </div>
           </div>
-
-          <footer className="footer mono">
+          <div className="footer-bottom mono">
             <span>© {new Date().getFullYear()} {PROFILE.name}</span>
             <span>{PROFILE.location} · {atlTime}</span>
-          </footer>
-        </section>
+          </div>
+        </footer>
       </main>
 
       <ProjectDrawer
