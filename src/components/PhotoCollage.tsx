@@ -14,7 +14,11 @@ export function PhotoCollage() {
             <div className="polaroid-frame">
               {slot.src ? (
                 <img
-                  src={slot.src}
+                  src={
+                    slot.src.startsWith('http')
+                      ? slot.src
+                      : `${import.meta.env.BASE_URL}${slot.src.replace(/^\/+/, '')}`
+                  }
                   alt={slot.caption}
                   className="polaroid-img"
                   loading="lazy"
