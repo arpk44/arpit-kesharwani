@@ -59,7 +59,7 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     src: 'photos/friends-squad.jpg',
     caption: 'Good company',
     subcaption: 'Atlanta nights',
-    aspect: 'portrait',
+    aspect: 'landscape',
     rotation: 1.6,
     objectPosition: 'center 25%',
   },

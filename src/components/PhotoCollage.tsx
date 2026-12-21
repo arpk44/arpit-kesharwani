@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { PHOTO_SLOTS, PhotoSlot } from '../data/photos';
 
@@ -47,34 +48,36 @@ export function PhotoCollage() {
         ))}
       </div>
 
-      {activePhoto && (
-        <div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.caption}
-          onClick={() => setActivePhoto(null)}
-        >
-          <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="lightbox-close"
-              onClick={() => setActivePhoto(null)}
-              aria-label="Close photo preview"
-            >
-              <X size={18} />
-            </button>
-            <img
-              src={resolvePhotoUrl(activePhoto.src)}
-              alt={activePhoto.caption}
-              className="lightbox-img"
-            />
-            <div className="lightbox-caption">
-              <strong>{activePhoto.caption}</strong>
-              <span className="mono">{activePhoto.subcaption}</span>
+      {activePhoto &&
+        createPortal(
+          <div
+            className="lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.caption}
+            onClick={() => setActivePhoto(null)}
+          >
+            <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
+              <button
+                className="lightbox-close"
+                onClick={() => setActivePhoto(null)}
+                aria-label="Close photo preview"
+              >
+                <X size={18} />
+              </button>
+              <img
+                src={resolvePhotoUrl(activePhoto.src)}
+                alt={activePhoto.caption}
+                className="lightbox-img"
+              />
+              <div className="lightbox-caption">
+                <strong>{activePhoto.caption}</strong>
+                <span className="mono">{activePhoto.subcaption}</span>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

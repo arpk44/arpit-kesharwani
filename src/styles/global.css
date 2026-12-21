@@ -76,7 +76,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, .brand-name, .brand-mark {
