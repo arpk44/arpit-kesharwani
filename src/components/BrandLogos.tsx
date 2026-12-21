@@ -4,18 +4,18 @@ export function OrgLogo({ id }: { id: string }) {
   switch (id) {
     case 'ibm':
       return (
-        <div className="org-logo logo-plate-wide" aria-label="IBM logo">
+        <div className="org-logo logo-plate" aria-label="IBM logo">
           <img src={logoUrl('ibm.png')} alt="IBM" className="org-logo-img img-ibm" />
         </div>
       );
 
     case 'md-chamber':
       return (
-        <div className="org-logo logo-plate-clean" aria-label="Maryland Chamber of Commerce emblem">
+        <div className="org-logo logo-plate" aria-label="Maryland Chamber of Commerce emblem">
           <img
             src={logoUrl('md-chamber.png')}
             alt="Maryland Chamber of Commerce"
-            className="org-logo-img img-square"
+            className="org-logo-img img-md-chamber"
           />
         </div>
       );
@@ -24,14 +24,14 @@ export function OrgLogo({ id }: { id: string }) {
     case 'sys-sec-lab':
     case 'gt-sga':
       return (
-        <div className="org-logo logo-plate-clean" aria-label="Georgia Tech logo">
+        <div className="org-logo logo-plate" aria-label="Georgia Tech logo">
           <img src={logoUrl('gt.png')} alt="Georgia Tech" className="org-logo-img img-gt" />
         </div>
       );
 
     case 'sen-hester':
       return (
-        <div className="org-logo logo-plate-md" aria-label="State of Maryland logo">
+        <div className="org-logo logo-plate" aria-label="State of Maryland logo">
           <img
             src={logoUrl('maryland.png')}
             alt="State of Maryland"
@@ -116,8 +116,8 @@ export function CertLogo({ issuer }: { issuer: string }) {
             textAnchor="middle"
             fontFamily="Georgia, serif"
             fontWeight="700"
-            fontSize="14.5"
-            fill="currentColor"
+            fontSize="15"
+            fill="#1A1815"
           >
             pwc
           </text>
@@ -135,7 +135,7 @@ export function CertLogo({ issuer }: { issuer: string }) {
             textAnchor="middle"
             fontFamily="'DM Sans', sans-serif"
             fontWeight="700"
-            fontSize="7.6"
+            fontSize="8"
             letterSpacing="1.1"
             fill="#0F4C5C"
           >
@@ -146,10 +146,9 @@ export function CertLogo({ issuer }: { issuer: string }) {
             y="21.5"
             textAnchor="middle"
             fontFamily="'DM Sans', sans-serif"
-            fontSize="4.7"
+            fontSize="5"
             letterSpacing="0.8"
-            fill="currentColor"
-            opacity="0.72"
+            fill="#3A3F47"
           >
             EQUITY
           </text>

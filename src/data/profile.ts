@@ -19,14 +19,13 @@ export interface ProjectItem {
   context: string;
   date: string;
   tracks: TrackId[];
-  privateCoursework?: boolean;
   metrics: { label: string; value: string }[];
   stack: string[];
   overview: string;
   problem: string;
   architecture: string[];
   outcomes: string[];
-  demoType?: 'fraud' | 'conveyor' | 'graph';
+  demoType?: 'fraud' | 'conveyor' | 'graph' | 'eventide' | 'discoberry';
   diagramLabel: string;
   devpostUrl?: string;
   youtubeId?: string;
@@ -58,6 +57,11 @@ export const PROFILE = {
     githubDisplay: 'github.com/arpk44',
   },
   favoriteArtists: ['Olivia Rodrigo', 'Malcolm Todd', 'John Summit'],
+  travelSpots: [
+    { city: 'Miami', tag: 'MIA · FL' },
+    { city: 'Chicago', tag: 'ORD · IL' },
+    { city: 'Agra', tag: 'AGR · IN' },
+  ],
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -202,10 +206,9 @@ export const PROJECTS: ProjectItem[] = [
     id: 'duckie-joes-factory',
     title: "Duckie Joe's Factory",
     subtitle: 'Real-time C / FreeRTOS arcade game on ESP32 driving a 128×128 uLCD and speaker.',
-    context: 'ECE 2035',
+    context: 'Embedded Systems',
     date: 'Fall 2026',
     tracks: ['systems'],
-    privateCoursework: true,
     metrics: [
       { label: 'Tick Rate', value: '40 ms / 25 FPS' },
       { label: 'Task Stack', value: '8 KB' },
@@ -215,9 +218,9 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['C', 'ESP32', 'FreeRTOS', 'uLCD-4DGL'],
     diagramLabel: 'Embedded · C',
     overview:
-      'Built for ECE 2035 (Programming Hardware/Software Systems) — bridging C pointers, dynamic memory, RISC-V concepts, and real-time FreeRTOS scheduling on an ESP32.',
+      'A real-time arcade factory-sorting game written in C on an ESP32 under FreeRTOS — starring Duckie Joe, custom pixel sprites (yes, even the spring and bolt are ducks!), hardware sound effects, and escalating conveyor-belt mayhem.',
     problem:
-      'Serial uLCD displays flicker badly on full redraws, and embedded games must keep audio and inputs snappy without leaking memory.',
+      'Serial uLCD displays flicker badly on full redraws, and embedded games must keep audio, controls, and dynamic memory responsive in real time.',
     architecture: [
       'Dedicated FreeRTOS task (8192-byte stack) ticking every 40 ms with non-blocking gptimer speaker synthesis.',
       'Custom doubly linked list driving the wrapping conveyor belt loop with collision-free updates.',
@@ -230,37 +233,6 @@ export const PROJECTS: ProjectItem[] = [
     demoType: 'conveyor',
     youtubeId: 'vkwTZFtybHg',
     youtubeIsShort: true,
-  },
-  {
-    id: 'waddleworks',
-    title: 'WaddleWorks Graph Engine',
-    subtitle: 'Mutable graph library, 5 classic algorithms & multi-objective city router.',
-    context: 'CS 1332',
-    date: 'Fall 2026',
-    tracks: ['systems'],
-    privateCoursework: true,
-    metrics: [
-      { label: 'Algorithms', value: '5' },
-      { label: 'Road/Wire Add', value: 'O(1)' },
-      { label: 'Route Solver', value: 'O(|R| log |R|)' },
-      { label: 'Grid Cost', value: 'MST Optimal' },
-    ],
-    stack: ['Java', 'Graphs', 'Union-Find', 'JUnit'],
-    diagramLabel: 'Algorithms',
-    overview:
-      'Three-part CS 1332 project modeling road networks and electrical grids with strict asymptotic runtime guarantees.',
-    problem:
-      'City planning queries juggle competing goals: minimum hops, avoiding restricted intersections before duration, and cutting redundant wiring.',
-    architecture: [
-      'Mutable weighted undirected adjacency-list graph + Union-Find (path compression & union by rank) with O(1) root tracking.',
-      'Implemented BFS, recursive DFS, Dijkstra’s shortest path, Prim’s MST, and Kruskal’s MST.',
-      'Multi-objective freight router (calculateRoute) minimizing avoided intersection types before breaking ties by duration in O(|R| log |R|).',
-      'Optimal power-site selection and Kruskal grid consolidation returning exact fraction of wire saved.',
-    ],
-    outcomes: [
-      'Verified edge cases across JUnit suites while meeting worst-case complexity targets.',
-    ],
-    demoType: 'graph',
   },
   {
     id: 'eventide-ai',
@@ -289,35 +261,68 @@ export const PROJECTS: ProjectItem[] = [
     outcomes: [
       'Automated end-to-end event creation across 4+ unstructured input formats.',
     ],
+    demoType: 'eventide',
     devpostUrl: 'https://devpost.com/software/eventide-ai',
     youtubeId: '3Ega8s71x74',
   },
   {
+    id: 'waddleworks',
+    title: 'WaddleWorks Graph Engine',
+    subtitle: 'Mutable graph library, 5 classic algorithms & multi-objective city router.',
+    context: 'Systems & Algorithms',
+    date: 'Fall 2026',
+    tracks: ['systems'],
+    metrics: [
+      { label: 'Algorithms', value: '5' },
+      { label: 'Road/Wire Add', value: 'O(1)' },
+      { label: 'Route Solver', value: 'O(|R| log |R|)' },
+      { label: 'Grid Cost', value: 'MST Optimal' },
+    ],
+    stack: ['Java', 'Graphs', 'Union-Find', 'JUnit'],
+    diagramLabel: 'Algorithms',
+    overview:
+      'Three-part graph engine modeling city road networks and electrical grids with strict asymptotic runtime guarantees.',
+    problem:
+      'City planning queries juggle competing goals: minimum hops, avoiding restricted intersections before duration, and cutting redundant wiring.',
+    architecture: [
+      'Mutable weighted undirected adjacency-list graph + Union-Find (path compression & union by rank) with O(1) root tracking.',
+      'Implemented BFS, recursive DFS, Dijkstra’s shortest path, Prim’s MST, and Kruskal’s MST.',
+      'Multi-objective freight router (calculateRoute) minimizing avoided intersection types before breaking ties by duration in O(|R| log |R|).',
+      'Optimal power-site selection and Kruskal grid consolidation returning exact fraction of wire saved.',
+    ],
+    outcomes: [
+      'Verified edge cases across JUnit suites while meeting worst-case complexity targets.',
+    ],
+    demoType: 'graph',
+  },
+  {
     id: 'discoberry',
     title: 'The DiscoBerry',
-    subtitle: 'Programmable Raspberry Pi GPIO LED controller with 5+ custom modes.',
+    subtitle: 'Raspberry Pi 4 GPIO lighting controller with single-color, disco, ambient & breath modes.',
     context: 'Hardware Build',
     date: 'Nov 2025',
     tracks: ['systems'],
     metrics: [
-      { label: 'Modes', value: '5+' },
-      { label: 'Platform', value: 'Raspberry Pi' },
+      { label: 'Modes', value: '7 (4 colors + 3 FX)' },
+      { label: 'Board', value: 'Raspberry Pi 4' },
       { label: 'Control', value: 'Python + GPIO' },
-      { label: 'Build', value: 'Breadboard' },
+      { label: 'Build', value: 'Breadboard + LEDs' },
     ],
-    stack: ['Raspberry Pi', 'Python', 'GPIO', 'LEDs'],
+    stack: ['Raspberry Pi 4', 'Python', 'GPIO', 'LEDs', 'Breadboard'],
     diagramLabel: 'Hardware',
     overview:
-      'Breadboard LED array paired with a Python GPIO state machine for real-time lighting transitions.',
+      'Built an interactive breadboard LED lighting system on a Raspberry Pi 4 controlled from a snappy Python menu — letting you switch between single colors (red, yellow, white, blue), disco, ambient, and a calming slow-fade breath mode.',
     problem:
-      'Hands-on bridge from software into physical circuits, pin mapping, and timing control.',
+      'Initially attempted a Streamlit web bridge to trigger hardware pins, then pivoted to a direct low-latency Python terminal controller for reliable real-time LED control and clean GPIO debugging.',
     architecture: [
-      'Resistor-protected LED matrix mapped across Raspberry Pi GPIO pins.',
-      'Modular Python controller driving 5+ real-time lighting patterns.',
+      'Raspberry Pi 4 wired directly to a breadboard LED array with resistors and mapped GPIO control pins.',
+      'Menu-driven Python script translating user input into real-time light sequences.',
+      '7 lighting modes: Red, Yellow, White, Blue, Disco, Ambient, and Breath (smooth fade loop).',
     ],
     outcomes: [
-      'Clean hardware prototyping and reliable real-time GPIO transitions.',
+      'Successfully wired and debugged physical Raspberry Pi GPIO hardware from scratch with reliable multi-mode lighting.',
     ],
+    demoType: 'discoberry',
   },
   {
     id: 'enterprise-network',

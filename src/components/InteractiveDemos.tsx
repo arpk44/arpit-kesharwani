@@ -462,3 +462,170 @@ export function WaddleWorksDemo() {
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* 4. Eventide AI — Multimodal Flyer/Video -> Calendar Invite Preview         */
+/* -------------------------------------------------------------------------- */
+
+const EVENTIDE_INPUTS = [
+  {
+    id: 'flyer',
+    label: 'Club Flyer',
+    raw: '“GT AI Builders Demo Night · Thu Nov 13 · 6:30 PM · Klaus Atrium”',
+    parsed: {
+      title: 'GT AI Builders Demo Night',
+      date: 'Thu, Nov 13 · 6:30 – 8:00 PM',
+      venue: 'Klaus Advanced Computing Bldg, Atlanta, GA',
+      tz: 'America/New_York (EST)',
+    },
+  },
+  {
+    id: 'video',
+    label: 'Short Video',
+    raw: 'Audio + frame OCR: “Sunset rooftop set this Saturday at 8pm in Midtown”',
+    parsed: {
+      title: 'Sunset Rooftop Set',
+      date: 'Sat, Nov 15 · 8:00 – 11:00 PM',
+      venue: 'Midtown Atlanta Rooftop, Atlanta, GA',
+      tz: 'America/New_York (EST)',
+    },
+  },
+  {
+    id: 'text',
+    label: 'Raw Text',
+    raw: '“yo coffee chat w/ IBM recruiter next tues 2pm tech sq starbucks”',
+    parsed: {
+      title: 'Coffee Chat — IBM Recruiter',
+      date: 'Tue, Nov 18 · 2:00 – 2:30 PM',
+      venue: 'Starbucks · Tech Square, Atlanta, GA',
+      tz: 'America/New_York (EST)',
+    },
+  },
+];
+
+export function EventideDemo() {
+  const [selectedId, setSelectedId] = useState(EVENTIDE_INPUTS[0].id);
+  const item = EVENTIDE_INPUTS.find((i) => i.id === selectedId)!;
+
+  return (
+    <div className="demo-box">
+      <div className="demo-header mono">
+        <span>INTERACTIVE · GEMINI VISION → CALENDAR</span>
+        <span className="demo-badge badge-ok">SYNC READY</span>
+      </div>
+
+      <div className="demo-tabs">
+        {EVENTIDE_INPUTS.map((inp) => (
+          <button
+            key={inp.id}
+            onClick={() => setSelectedId(inp.id)}
+            className={`demo-tab mono ${inp.id === selectedId ? 'is-active' : ''}`}
+          >
+            {inp.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="eventide-flow">
+        <div className="ev-raw">
+          <span className="ev-step mono">INPUT</span>
+          <p>{item.raw}</p>
+        </div>
+
+        <div className="ev-cal-card">
+          <div className="ev-cal-bar" />
+          <div className="ev-cal-body">
+            <span className="ev-step mono">GOOGLE CALENDAR INVITE</span>
+            <strong>{item.parsed.title}</strong>
+            <span className="ev-detail mono">{item.parsed.date}</span>
+            <span className="ev-detail">{item.parsed.venue}</span>
+            <span className="ev-tz mono">{item.parsed.tz}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. The DiscoBerry — Interactive Raspberry Pi 4 LED Breadboard Preview      */
+/* -------------------------------------------------------------------------- */
+
+type LedMode = 'red' | 'yellow' | 'white' | 'blue' | 'disco' | 'ambient' | 'breath';
+
+const LED_MODES: { id: LedMode; label: string }[] = [
+  { id: 'red', label: 'Red' },
+  { id: 'yellow', label: 'Yellow' },
+  { id: 'white', label: 'White' },
+  { id: 'blue', label: 'Blue' },
+  { id: 'disco', label: 'Disco' },
+  { id: 'ambient', label: 'Ambient' },
+  { id: 'breath', label: 'Breath' },
+];
+
+const LED_BASE_COLORS = ['#ef4444', '#facc15', '#f8fafc', '#3b82f6'];
+
+export function DiscoBerryDemo() {
+  const [mode, setMode] = useState<LedMode>('disco');
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const ms = mode === 'disco' ? 180 : mode === 'ambient' ? 650 : 120;
+    const id = window.setInterval(() => setStep((s) => s + 1), ms);
+    return () => window.clearInterval(id);
+  }, [mode]);
+
+  const getLedState = (idx: number) => {
+    if (mode === 'red') return idx === 0 ? 1 : 0.12;
+    if (mode === 'yellow') return idx === 1 ? 1 : 0.12;
+    if (mode === 'white') return idx === 2 ? 1 : 0.12;
+    if (mode === 'blue') return idx === 3 ? 1 : 0.12;
+    if (mode === 'disco') return (step + idx) % 2 === 0 ? 1 : 0.14;
+    if (mode === 'ambient') return step % 4 === idx || (step + 1) % 4 === idx ? 0.85 : 0.2;
+    // breath mode (smooth sine fade across all LEDs)
+    return 0.18 + 0.82 * ((Math.sin(step * 0.22) + 1) / 2);
+  };
+
+  return (
+    <div className="demo-box">
+      <div className="demo-header mono">
+        <span>INTERACTIVE · RASPBERRY PI 4 GPIO BOARD</span>
+        <span className="demo-badge badge-ok">MODE: {mode.toUpperCase()}</span>
+      </div>
+
+      <div className="demo-tabs">
+        {LED_MODES.map((m) => (
+          <button
+            key={m.id}
+            onClick={() => setMode(m.id)}
+            className={`demo-tab mono ${m.id === mode ? 'is-active' : ''}`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="pi-breadboard" aria-label="Raspberry Pi 4 LED breadboard simulation">
+        <div className="pi-rail mono">GPIO · 17 · 27 · 22 · 23</div>
+        <div className="pi-leds">
+          {LED_BASE_COLORS.map((color, idx) => {
+            const opacity = getLedState(idx);
+            return (
+              <div key={color} className="pi-led-slot">
+                <span
+                  className="pi-led-bulb"
+                  style={{
+                    backgroundColor: color,
+                    opacity,
+                    boxShadow: opacity > 0.5 ? `0 0 ${Math.round(opacity * 22)}px ${color}` : 'none',
+                  }}
+                />
+                <span className="pi-led-label mono">{LED_MODES[idx].label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,7 +1,9 @@
-import { X, ArrowLeft, ArrowRight, Lock, ExternalLink, Play } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, ExternalLink, Play } from 'lucide-react';
 import { ProjectItem } from '../data/profile';
 import {
   ConveyorFactoryDemo,
+  DiscoBerryDemo,
+  EventideDemo,
   FraudEngineDemo,
   WaddleWorksDemo,
 } from './InteractiveDemos';
@@ -49,7 +51,6 @@ export function ProjectDrawer({
           <h2 className="drawer-title">{project.title}</h2>
           <p className="drawer-subtitle">{project.subtitle}</p>
 
-          {/* Action links (Devpost / YouTube) */}
           {(project.devpostUrl || project.youtubeId) && (
             <div className="drawer-action-links">
               {project.devpostUrl && (
@@ -79,16 +80,6 @@ export function ProjectDrawer({
             </div>
           )}
 
-          {project.privateCoursework && (
-            <div className="coursework-notice">
-              <Lock size={13} />
-              <span>
-                Architecture &amp; visuals shown only — coursework code stays private per
-                Georgia Tech Academic Honor Code.
-              </span>
-            </div>
-          )}
-
           <div className="drawer-metrics">
             {project.metrics.map((m) => (
               <div key={m.label} className="drawer-metric-cell">
@@ -98,7 +89,13 @@ export function ProjectDrawer({
             ))}
           </div>
 
-          {/* Embedded Demo Video */}
+          {/* Interactive demo / sprites FIRST, before the demo video! */}
+          {project.demoType === 'fraud' && <FraudEngineDemo />}
+          {project.demoType === 'conveyor' && <ConveyorFactoryDemo />}
+          {project.demoType === 'eventide' && <EventideDemo />}
+          {project.demoType === 'graph' && <WaddleWorksDemo />}
+          {project.demoType === 'discoberry' && <DiscoBerryDemo />}
+
           {project.youtubeId && (
             <div className="drawer-video-block">
               <span className="drawer-heading mono">DEMO VIDEO</span>
@@ -114,10 +111,6 @@ export function ProjectDrawer({
               </div>
             </div>
           )}
-
-          {project.demoType === 'fraud' && <FraudEngineDemo />}
-          {project.demoType === 'conveyor' && <ConveyorFactoryDemo />}
-          {project.demoType === 'graph' && <WaddleWorksDemo />}
 
           <div className="drawer-block">
             <h3 className="drawer-heading mono">OVERVIEW</h3>
