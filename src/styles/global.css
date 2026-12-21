@@ -906,25 +906,25 @@ a {
 }
 
 .cert-logo-box {
-  height: 36px;
+  height: 44px;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  color: var(--ink);
+  justify-content: center;
+  color: #1a1815;
   background: #ffffff;
-  border-radius: 5px;
-  padding: 4px 8px;
+  border-radius: 6px;
+  padding: 5px 10px;
 }
 
 .cert-svg {
-  height: 26px;
+  height: 30px;
   width: auto;
   display: block;
 }
 
 .cert-img {
-  max-height: 26px;
+  max-height: 32px;
   max-width: 100%;
   object-fit: contain;
   display: block;
@@ -1084,6 +1084,8 @@ a {
 
 .drawer-topbar,
 .drawer-footer {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1121,9 +1123,12 @@ a {
 }
 
 .drawer-content {
+  position: relative;
+  z-index: 1;
   flex: 1;
   overflow-y: auto;
   padding: 26px 24px 36px;
+  isolation: isolate;
 }
 
 .drawer-title {
