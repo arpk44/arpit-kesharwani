@@ -8,23 +8,24 @@ export interface PhotoSlot {
   objectPosition?: string;
 }
 
+export const HERO_PHOTO: PhotoSlot = {
+  id: 'graduation',
+  src: 'photos/graduation.jpg',
+  caption: 'Commencement speech',
+  subcaption: "SGA President · Class of '25",
+  aspect: 'portrait',
+  rotation: 2.2,
+  objectPosition: 'center 22%',
+};
+
 export const PHOTO_SLOTS: PhotoSlot[] = [
-  {
-    id: 'graduation',
-    src: 'photos/graduation.jpg',
-    caption: 'Commencement speech',
-    subcaption: "SGA President · '25",
-    aspect: 'portrait',
-    rotation: -2.6,
-    objectPosition: 'center 22%',
-  },
   {
     id: 'travel-bridge',
     src: 'photos/travel-bridge.jpg',
     caption: 'On the move',
     subcaption: 'Travel & hikes',
     aspect: 'landscape',
-    rotation: 2.0,
+    rotation: -2.0,
     objectPosition: 'center 62%',
   },
   {
@@ -33,25 +34,25 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Live music',
     subcaption: 'Concerts & shows',
     aspect: 'portrait',
-    rotation: -1.6,
+    rotation: 1.8,
     objectPosition: 'center 42%',
   },
   {
     id: 'sunset-bridge',
     src: 'photos/sunset-bridge.jpg',
-    caption: 'Golden hour',
-    subcaption: 'Riverfront sunset',
+    caption: 'Georgetown trip',
+    subcaption: 'DC sunset',
     aspect: 'landscape',
-    rotation: 2.2,
+    rotation: -1.6,
     objectPosition: 'center 32%',
   },
   {
     id: 'rave-night',
     src: 'photos/rave-night.jpg',
     caption: 'Late-night sets',
-    subcaption: 'Orioles #35',
+    subcaption: 'Enjoying ATL',
     aspect: 'landscape',
-    rotation: -1.8,
+    rotation: 2.1,
     objectPosition: 'center 28%',
   },
   {
@@ -60,7 +61,16 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Post-hike summit',
     subcaption: 'Sunset crew',
     aspect: 'landscape',
-    rotation: 1.5,
+    rotation: -1.5,
     objectPosition: 'center 38%',
+  },
+  {
+    id: 'trophy',
+    src: 'photos/trophy.jpg',
+    caption: 'Celebration mode',
+    subcaption: 'For funsies',
+    aspect: 'portrait',
+    rotation: 1.7,
+    objectPosition: 'center 30%',
   },
 ];

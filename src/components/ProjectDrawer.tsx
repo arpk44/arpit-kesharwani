@@ -1,4 +1,4 @@
-import { X, ArrowLeft, ArrowRight, Lock } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, Lock, ExternalLink, Play } from 'lucide-react';
 import { ProjectItem } from '../data/profile';
 import {
   ConveyorFactoryDemo,
@@ -49,11 +49,41 @@ export function ProjectDrawer({
           <h2 className="drawer-title">{project.title}</h2>
           <p className="drawer-subtitle">{project.subtitle}</p>
 
+          {/* Action links (Devpost / YouTube) */}
+          {(project.devpostUrl || project.youtubeId) && (
+            <div className="drawer-action-links">
+              {project.devpostUrl && (
+                <a
+                  href={project.devpostUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ink"
+                >
+                  View on Devpost <ExternalLink size={13} />
+                </a>
+              )}
+              {project.youtubeId && (
+                <a
+                  href={
+                    project.youtubeIsShort
+                      ? `https://www.youtube.com/shorts/${project.youtubeId}`
+                      : `https://www.youtube.com/watch?v=${project.youtubeId}`
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline"
+                >
+                  <Play size={13} /> Watch on YouTube
+                </a>
+              )}
+            </div>
+          )}
+
           {project.privateCoursework && (
             <div className="coursework-notice">
               <Lock size={13} />
               <span>
-                Architecture &amp; concepts shown only — coursework code stays private per
+                Architecture &amp; visuals shown only — coursework code stays private per
                 Georgia Tech Academic Honor Code.
               </span>
             </div>
@@ -67,6 +97,23 @@ export function ProjectDrawer({
               </div>
             ))}
           </div>
+
+          {/* Embedded Demo Video */}
+          {project.youtubeId && (
+            <div className="drawer-video-block">
+              <span className="drawer-heading mono">DEMO VIDEO</span>
+              <div
+                className={`video-wrap ${project.youtubeIsShort ? 'video-short' : 'video-wide'}`}
+              >
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
+                  title={`${project.title} demo video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
 
           {project.demoType === 'fraud' && <FraudEngineDemo />}
           {project.demoType === 'conveyor' && <ConveyorFactoryDemo />}

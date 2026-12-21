@@ -28,17 +28,14 @@ export interface ProjectItem {
   outcomes: string[];
   demoType?: 'fraud' | 'conveyor' | 'graph';
   diagramLabel: string;
+  devpostUrl?: string;
+  youtubeId?: string;
+  youtubeIsShort?: boolean;
 }
 
 export interface CertificationItem {
   name: string;
   issuer: string;
-}
-
-export interface HobbyItem {
-  id: string;
-  title: string;
-  note: string;
 }
 
 export const PROFILE = {
@@ -47,7 +44,7 @@ export const PROFILE = {
   location: 'Atlanta, GA',
   timezone: 'America/New_York',
   school: 'Georgia Tech',
-  gradDate: "May 2028",
+  gradDate: 'May 2028',
   italicTagline: 'security, hardware & big-picture problems.',
   shortBio: "Computer Engineering @ Georgia Tech '28 · Incoming Spring 2026 Co-Op @ IBM",
   resumePdfPath: 'resume/Arpit_Kesharwani_Resume.pdf',
@@ -60,6 +57,7 @@ export const PROFILE = {
     github: 'https://github.com/arpk44',
     githubDisplay: 'github.com/arpk44',
   },
+  favoriteArtists: ['Olivia Rodrigo', 'Malcolm Todd', 'John Summit'],
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -71,9 +69,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     dates: 'Spring 2026',
     kind: 'work',
     impact: 'Accepted offer to join IBM in Spring 2026 Co-Op.',
-    bullets: [
-      'Accepted offer to join IBM in Spring 2026 Co-Op.',
-    ],
+    bullets: ['Accepted offer to join IBM in Spring 2026 Co-Op.'],
     tags: ['Co-Op', 'IBM'],
   },
   {
@@ -83,7 +79,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Annapolis, MD',
     dates: 'Jun – Aug 2026',
     kind: 'work',
-    impact: 'Built an AI policy query tool over 150+ economic metrics, cutting research time from hours to minutes.',
+    impact:
+      'Built an AI policy query tool over 150+ economic metrics, cutting research time from hours to minutes.',
     bullets: [
       'Developed a full-stack natural language query tool (Python, Pandas, Streamlit, Gemini API) so legislators and Chamber staff can query economic and legislative data in plain English.',
       'Automated pipelines to ingest, clean, and structure 150+ economic indicators across 9 competitiveness domains.',
@@ -99,7 +96,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Atlanta, GA',
     dates: 'Sep 2026 – Present',
     kind: 'work',
-    impact: 'Writing synthesizable Verilog RTL for a security-oriented RISC-V arithmetic datapath targeting FPGA.',
+    impact:
+      'Writing synthesizable Verilog RTL for a security-oriented RISC-V arithmetic datapath targeting FPGA.',
     bullets: [
       'Developing Verilog RTL for a pseudorandom full adder (PRFA) with self-checking testbenches validating 32+ logic scenarios prior to integration.',
       'Integrating custom modules into a RISC-V microcontroller and validating behavior via simulation and Intel Quartus synthesis.',
@@ -113,7 +111,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Atlanta, GA',
     dates: 'Jan 2026 – Present',
     kind: 'work',
-    impact: 'Built 4 custom libFuzzer harnesses for libVLC and 15+ architecture diagrams for OSS-CRS.',
+    impact:
+      'Built 4 custom libFuzzer harnesses for libVLC and 15+ architecture diagrams for OSS-CRS.',
     bullets: [
       'Reviewed 20+ libVLC source files and authored 4 custom libFuzzer harnesses (URL parser, HTTP cookie parser) uncovering memory-safety and logic bugs.',
       'Engineered architecture documentation for OSS-CRS, creating 15+ UML diagrams across 8+ modules.',
@@ -127,7 +126,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Ellicott City, MD',
     dates: 'Jun – Aug 2024',
     kind: 'work',
-    impact: 'Informed Maryland AI governance bills HB0184 & HB0145 on cybersecurity, privacy, and election integrity.',
+    impact:
+      'Informed Maryland AI governance bills HB0184 & HB0145 on cybersecurity, privacy, and election integrity.',
     bullets: [
       'Evaluated emerging AI risks across cybersecurity, privacy, and deepfakes, benchmarking multi-state policy approaches.',
       'Translated complex technical risks into research briefs and strategic recommendations for legislators.',
@@ -141,7 +141,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Remote',
     dates: 'Aug 2024 – Present',
     kind: 'leadership',
-    impact: 'Mentored 15+ first-gen and low-income students into top public, private, and Ivy League schools.',
+    impact:
+      'Mentored 15+ first-gen and low-income students into top public, private, and Ivy League schools.',
     bullets: [
       'Launched an equitable admissions mentorship initiative covering essay development, positioning, and application strategy.',
     ],
@@ -154,7 +155,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Atlanta, GA',
     dates: 'Sep 2025 – Present',
     kind: 'leadership',
-    impact: '1 of 25 selected — helped organize fundraisers and Spring Final Stand for 500+ students.',
+    impact:
+      '1 of 25 selected — helped organize fundraisers and Spring Final Stand for 500+ students.',
     bullets: [
       'Supported 3+ fundraisers and coordinated programming, food, marketing, and logistics for campus events serving 500+ Georgia Tech students.',
     ],
@@ -193,6 +195,8 @@ export const PROJECTS: ProjectItem[] = [
       'Caught 12/12 scams on a 24-scenario evaluation set with 1 false positive.',
     ],
     demoType: 'fraud',
+    devpostUrl: 'https://devpost.com/software/care-circle-tfi25z',
+    youtubeId: 'jsvcUZCWnrY',
   },
   {
     id: 'duckie-joes-factory',
@@ -224,6 +228,8 @@ export const PROJECTS: ProjectItem[] = [
       'Eliminated full-screen LCD flicker while integrating nav switch, 4 pushbuttons, LEDs, speaker, and display.',
     ],
     demoType: 'conveyor',
+    youtubeId: 'vkwTZFtybHg',
+    youtubeIsShort: true,
   },
   {
     id: 'waddleworks',
@@ -283,6 +289,8 @@ export const PROJECTS: ProjectItem[] = [
     outcomes: [
       'Automated end-to-end event creation across 4+ unstructured input formats.',
     ],
+    devpostUrl: 'https://devpost.com/software/eventide-ai',
+    youtubeId: '3Ega8s71x74',
   },
   {
     id: 'discoberry',
@@ -338,13 +346,6 @@ export const PROJECTS: ProjectItem[] = [
       'Enforced subnet isolation while maintaining authorized cross-segment services.',
     ],
   },
-];
-
-export const HOBBIES: HobbyItem[] = [
-  { id: 'running', title: 'Running', note: 'Morning miles and Midtown loops between classes.' },
-  { id: 'travel', title: 'Traveling', note: 'New cities, bridge hikes, and spontaneous trips.' },
-  { id: 'music', title: 'Concerts & raves', note: 'Big on live energy, playlists, and late-night sets.' },
-  { id: 'sga', title: 'Student gov', note: 'Building fundraisers and 500+ student GT events.' },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [

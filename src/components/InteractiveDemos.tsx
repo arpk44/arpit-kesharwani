@@ -2,6 +2,91 @@ import { useEffect, useState } from 'react';
 import { ShieldAlert, ShieldCheck, Play, Pause, RotateCcw, Zap } from 'lucide-react';
 
 /* -------------------------------------------------------------------------- */
+/* Exact 11×11 pixel sprites recreated from Arpit's uLCD game design          */
+/* -------------------------------------------------------------------------- */
+
+function DuckieJoeSprite() {
+  const Y = '#ffdd00';
+  const S = '#e6a800';
+  const O = '#ff8000';
+  const rows: (string | null)[][] = [
+    [null, null, null, null, null, null, null, null, null, null, null],
+    [null, null, null, null, Y, Y, Y, null, null, null, null],
+    [null, null, null, Y, Y, Y, Y, Y, null, null, null],
+    [null, null, null, Y, Y, Y, null, Y, O, O, null],
+    [null, null, null, Y, Y, Y, Y, Y, O, null, null],
+    [null, Y, null, null, Y, Y, Y, null, null, null, null],
+    [Y, Y, Y, Y, Y, Y, Y, Y, Y, null, null],
+    [Y, Y, Y, S, S, S, Y, Y, Y, Y, null],
+    [null, Y, Y, Y, S, Y, Y, Y, Y, Y, null],
+    [null, null, Y, Y, Y, Y, Y, Y, Y, null, null],
+    [null, null, null, null, null, null, null, null, null, null, null],
+  ];
+  return (
+    <svg viewBox="0 0 11 11" className="pixel-sprite" aria-label="Duckie Joe">
+      {rows.map((row, y) =>
+        row.map((color, x) =>
+          color ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={color} /> : null
+        )
+      )}
+    </svg>
+  );
+}
+
+function GearSprite() {
+  return (
+    <svg viewBox="0 0 11 11" className="pixel-sprite" aria-label="Gear">
+      <circle cx="5.5" cy="5.5" r="4.1" fill="#e53935" />
+      <rect x="5" y="0" width="1" height="1" fill="#e53935" />
+      <rect x="5" y="10" width="1" height="1" fill="#e53935" />
+      <rect x="0" y="5" width="1" height="1" fill="#e53935" />
+      <rect x="10" y="5" width="1" height="1" fill="#e53935" />
+      <circle cx="5.5" cy="5.5" r="1.4" fill="#141210" />
+    </svg>
+  );
+}
+
+function SpringDuckSprite() {
+  return (
+    <svg viewBox="0 0 11 11" className="pixel-sprite" aria-label="Spring duck">
+      <circle cx="5.5" cy="2.5" r="2.1" fill="#43c463" />
+      <rect x="6" y="1.2" width="1" height="1" fill="#141210" />
+      <rect x="8" y="2" width="2" height="1.6" fill="#ff8000" />
+      <polyline
+        points="5,4.2 3,5.2 8,6.2 3,7.2 8,8.2 3,9.2"
+        fill="none"
+        stroke="#43c463"
+        strokeWidth="1.05"
+        strokeLinecap="square"
+      />
+      <line x1="2" y1="10.2" x2="8.5" y2="10.2" stroke="#43c463" strokeWidth="1.05" />
+    </svg>
+  );
+}
+
+function BoltDuckSprite() {
+  return (
+    <svg viewBox="0 0 11 11" className="pixel-sprite" aria-label="Bolt duck">
+      <rect x="1" y="0.4" width="7.8" height="2.6" fill="#b8c0c8" />
+      <rect x="1" y="0.4" width="1" height="1" fill="#141210" />
+      <rect x="6" y="1.2" width="1" height="1" fill="#141210" />
+      <rect x="8.8" y="1" width="2" height="1.6" fill="#ff8000" />
+      <rect x="4" y="3" width="3" height="7.4" fill="#b8c0c8" />
+      <line x1="4" y1="5.2" x2="7" y2="5.2" stroke="#141210" strokeWidth="0.9" />
+      <line x1="4" y1="7.4" x2="7" y2="7.4" stroke="#141210" strokeWidth="0.9" />
+      <rect x="4" y="9.8" width="0.9" height="1" fill="#141210" />
+      <rect x="6.1" y="9.8" width="0.9" height="1" fill="#141210" />
+    </svg>
+  );
+}
+
+function PartSprite({ type }: { type: string }) {
+  if (type === 'G') return <GearSprite />;
+  if (type === 'S') return <SpringDuckSprite />;
+  return <BoltDuckSprite />;
+}
+
+/* -------------------------------------------------------------------------- */
 /* 1. Care Circle — 4-Layer Fraud Engine Simulator                            */
 /* -------------------------------------------------------------------------- */
 
@@ -98,9 +183,7 @@ export function FraudEngineDemo() {
       </div>
 
       <div className={`fraud-verdict mono ${isHeld ? 'is-held' : 'is-clear'}`}>
-        <span>
-          RECIPIENT: {scenario.recipient.toUpperCase()}
-        </span>
+        <span>RECIPIENT: {scenario.recipient.toUpperCase()}</span>
         <strong>{scenario.decision}</strong>
       </div>
     </div>
@@ -108,22 +191,16 @@ export function FraudEngineDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Duckie Joe's Factory — Visual Conveyor Loop Simulation (No Course Code) */
+/* 2. Duckie Joe's Factory — Real Sprite Recreation                           */
 /* -------------------------------------------------------------------------- */
 
 const PARTS = ['G', 'S', 'B'] as const;
-const PART_COLORS: Record<string, string> = {
-  G: '#e06c65',
-  S: '#61b88a',
-  B: '#c5cdd8',
-};
 const PART_NAMES: Record<string, string> = {
   G: 'GEAR',
   S: 'SPRING',
   B: 'BOLT',
 };
 
-// 16-slot perimeter coordinates inside a 5x5 mini uLCD grid (visual concept sim)
 const RING_COORDS = [
   [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
   [4, 1], [4, 2], [4, 3], [4, 4],
@@ -166,18 +243,18 @@ export function ConveyorFactoryDemo() {
   return (
     <div className="demo-box">
       <div className="demo-header mono">
-        <span>VISUAL CONCEPT · uLCD-4DGL BELT LOOP (DLL)</span>
+        <span>ACTUAL SPRITES · uLCD-4DGL BELT LOOP</span>
         <span className={`demo-badge ${meltdown ? 'badge-warn' : 'badge-ok'}`}>
           {meltdown ? 'MELTDOWN 2×' : paused ? 'PAUSED' : '25 FPS TICK'}
         </span>
       </div>
 
       <div className="ulcd-layout">
-        <div className="ulcd-screen" aria-label="Miniature conveyor belt simulation">
+        <div className="ulcd-screen" aria-label="Duckie Joe's Factory sprite simulation">
           <div className="ulcd-hud mono">
             <span>{Math.min(20, 4 + Math.floor(tick / 8))}/20 $120</span>
-            <span style={{ color: meltdown ? '#e06c65' : '#61b88a' }}>
-              {meltdown ? '!!' : `LEV:${meltdown ? 3 : 2}`}
+            <span style={{ color: meltdown ? '#e53935' : '#43c463' }}>
+              {meltdown ? '!!' : 'LEV:2'}
             </span>
           </div>
           <div className="ulcd-grid">
@@ -192,23 +269,15 @@ export function ConveyorFactoryDemo() {
                 <div
                   key={idx}
                   className={`ulcd-cell ${ringIdx >= 0 ? 'is-belt' : ''} ${
-                    isDuck ? 'is-duck' : ''
-                  } ${isBox ? 'is-box' : ''}`}
+                    isDuck ? 'is-duck-cell' : ''
+                  } ${isBox ? 'is-cardboard-box' : ''}`}
                 >
                   {isDuck ? (
-                    <span className="duck-glyph" title="Duckie Joe">D</span>
+                    <DuckieJoeSprite />
                   ) : isBox ? (
-                    <span className="box-glyph" title={`Box needs ${PART_NAMES[needed]}`}>
-                      {needed}
-                    </span>
+                    <PartSprite type={needed} />
                   ) : part ? (
-                    <span
-                      className="part-dot"
-                      style={{ backgroundColor: PART_COLORS[part] }}
-                      title={PART_NAMES[part]}
-                    >
-                      {part}
-                    </span>
+                    <PartSprite type={part} />
                   ) : null}
                 </div>
               );
@@ -216,15 +285,19 @@ export function ConveyorFactoryDemo() {
           </div>
           <div className="ulcd-hud mono">
             <span>NEED:{PART_NAMES[needed]}</span>
-            <span>DLL: {belt.filter(Boolean).length}/16</span>
+            <span>DLL:{belt.filter(Boolean).length}/16</span>
           </div>
         </div>
 
         <div className="ulcd-controls">
+          <div className="sprite-legend">
+            <div className="legend-chip"><span className="legend-px"><DuckieJoeSprite /></span><span>Duckie Joe</span></div>
+            <div className="legend-chip"><span className="legend-px"><GearSprite /></span><span>Gear</span></div>
+            <div className="legend-chip"><span className="legend-px"><SpringDuckSprite /></span><span>Spring Duck</span></div>
+            <div className="legend-chip"><span className="legend-px"><BoltDuckSprite /></span><span>Bolt Duck</span></div>
+          </div>
           <p className="demo-note">
-            Conceptual visual of the hardware loop: a custom doubly linked list advances
-            parts around the perimeter while dirty-tile rendering minimizes slow serial
-            uLCD redraws.
+            Pixel-matched to the ESP32 uLCD sprites — yes, the spring and bolt are also ducks.
           </p>
           <div className="control-btn-row">
             <button
@@ -260,7 +333,7 @@ export function ConveyorFactoryDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. WaddleWorks — Graph Routing & MST Visualizer (Concept Only)             */
+/* 3. WaddleWorks — Graph Routing & MST Visualizer                            */
 /* -------------------------------------------------------------------------- */
 
 const GRAPH_NODES: Record<string, { x: number; y: number; tag?: string }> = {
@@ -350,17 +423,9 @@ export function WaddleWorksDemo() {
             const my = (p1.y + p2.y) / 2;
             return (
               <g key={`${e.u}-${e.v}`}>
-                <line
-                  x1={p1.x}
-                  y1={p1.y}
-                  x2={p2.x}
-                  y2={p2.y}
-                  className={`g-edge ${active ? 'is-active' : ''}`}
-                />
+                <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className={`g-edge ${active ? 'is-active' : ''}`} />
                 <circle cx={mx} cy={my} r={8.5} className="g-weight-bg" />
-                <text x={mx} y={my + 3.5} textAnchor="middle" className="g-weight mono">
-                  {e.w}
-                </text>
+                <text x={mx} y={my + 3.5} textAnchor="middle" className="g-weight mono">{e.w}</text>
               </g>
             );
           })}
@@ -374,13 +439,9 @@ export function WaddleWorksDemo() {
                   cx={pos.x}
                   cy={pos.y}
                   r={15}
-                  className={`g-node ${isEndpoint ? 'is-end' : ''} ${
-                    mode === 'avoid' && isTunnel ? 'is-warn' : ''
-                  }`}
+                  className={`g-node ${isEndpoint ? 'is-end' : ''} ${mode === 'avoid' && isTunnel ? 'is-warn' : ''}`}
                 />
-                <text x={pos.x} y={pos.y + 4} textAnchor="middle" className="g-label mono">
-                  {id}
-                </text>
+                <text x={pos.x} y={pos.y + 4} textAnchor="middle" className="g-label mono">{id}</text>
                 {pos.tag && (
                   <text
                     x={pos.x}

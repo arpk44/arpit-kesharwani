@@ -3,17 +3,21 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Compass,
   Copy,
+  Disc3,
+  Footprints,
   Github,
   Linkedin,
   Lock,
   Mail,
   Phone,
+  Play,
+  Users,
 } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EXPERIENCES,
-  HOBBIES,
   PROFILE,
   PROJECTS,
   ProjectItem,
@@ -42,6 +46,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [atlTime, setAtlTime] = useState('');
+  const [spinning, setSpinning] = useState(true);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -130,7 +135,7 @@ export default function App() {
       <main>
         <Hero onNavigate={navigateTo} />
 
-        {/* EXPERIENCE & LEADERSHIP — Flat hairline editorial index with REAL logos */}
+        {/* EXPERIENCE & LEADERSHIP */}
         <section id="experience" className="section container">
           <div className="section-head">
             <h2 className="section-title">Experience</h2>
@@ -210,6 +215,11 @@ export default function App() {
                   <div className="pr-title-line">
                     <h3 className="pr-title">{project.title}</h3>
                     <span className="pr-cat">{project.diagramLabel}</span>
+                    {project.youtubeId && (
+                      <span className="pr-badge-video mono">
+                        <Play size={9} /> Video
+                      </span>
+                    )}
                     {project.privateCoursework && (
                       <span className="pr-lock" title="Coursework code stays private">
                         <Lock size={11} />
@@ -222,7 +232,7 @@ export default function App() {
                 <div className="pr-right">
                   <span className="pr-meta mono">{project.stack.slice(0, 2).join(' · ')}</span>
                   <span className="pr-open">
-                    {project.demoType ? 'Demo' : 'View'} <ArrowUpRight size={14} />
+                    {project.demoType ? 'Open' : 'View'} <ArrowUpRight size={14} />
                   </span>
                 </div>
               </button>
@@ -230,19 +240,87 @@ export default function App() {
           </div>
         </section>
 
-        {/* LIFE & CERTIFICATIONS */}
+        {/* FUN, PERSONAL "OUTSIDE THE SCREEN" BENTO */}
         <section id="life" className="section container">
           <div className="section-head">
             <h2 className="section-title">Outside the screen</h2>
+            <span className="section-note mono">Side quests &amp; current rotation</span>
           </div>
 
-          <div className="hobbies-line">
-            {HOBBIES.map((h) => (
-              <div key={h.id} className="hobby-col">
-                <h3 className="hobby-title">{h.title}</h3>
-                <p className="hobby-note">{h.note}</p>
+          <div className="life-bento">
+            {/* Vinyl / Music / DJ card */}
+            <div className="life-card life-music">
+              <div className="music-top">
+                <button
+                  type="button"
+                  className={`vinyl-disc ${spinning ? 'is-spinning' : ''}`}
+                  onClick={() => setSpinning((s) => !s)}
+                  title={spinning ? 'Pause vinyl' : 'Spin vinyl'}
+                  aria-label="Toggle spinning vinyl"
+                >
+                  <div className="vinyl-center" />
+                </button>
+                <div className="music-head">
+                  <span className="life-kicker mono">
+                    <Disc3 size={12} /> LEARNING TO DJ
+                  </span>
+                  <h3 className="life-card-title">On heavy rotation</h3>
+                </div>
               </div>
-            ))}
+              <div className="artist-row">
+                {PROFILE.favoriteArtists.map((artist) => (
+                  <span key={artist} className="artist-pill">
+                    {artist}
+                  </span>
+                ))}
+              </div>
+              <p className="life-card-note">
+                Concerts, late-night rave sets, and practicing transitions behind the decks —
+                mixing pop hooks with house energy.
+              </p>
+            </div>
+
+            {/* Half Marathon card */}
+            <div className="life-card life-run">
+              <span className="life-kicker mono">
+                <Footprints size={12} /> NEXT MILESTONE
+              </span>
+              <div className="run-stat-line">
+                <span className="run-big">13.1</span>
+                <span className="run-unit mono">MILES · SPRING 2027</span>
+              </div>
+              <h3 className="life-card-title">Half marathon training</h3>
+              <div className="run-bar" aria-hidden="true">
+                <div className="run-bar-fill" />
+              </div>
+              <p className="life-card-note">
+                Building base mileage around Midtown Atlanta — favorite way to reset the brain.
+              </p>
+            </div>
+
+            {/* Traveling card */}
+            <div className="life-card">
+              <span className="life-kicker mono">
+                <Compass size={12} /> EXPLORING
+              </span>
+              <h3 className="life-card-title">Traveling</h3>
+              <p className="life-card-note">
+                Bridge hikes, Georgetown sunsets, new cities, and spontaneous weekend trips
+                with good company.
+              </p>
+            </div>
+
+            {/* Student Government card */}
+            <div className="life-card">
+              <span className="life-kicker mono">
+                <Users size={12} /> CAMPUS
+              </span>
+              <h3 className="life-card-title">Student government</h3>
+              <p className="life-card-note">
+                Former Class of ’25 SGA President, now on the Georgia Tech SGA Accelerator
+                planning fundraisers &amp; 500+ student events.
+              </p>
+            </div>
           </div>
 
           <div className="certs-block">

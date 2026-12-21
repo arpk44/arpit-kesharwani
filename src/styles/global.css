@@ -190,12 +190,32 @@ a {
    ========================================================================== */
 
 .hero {
-  padding-top: 64px;
+  padding-top: 48px;
   padding-bottom: 36px;
 }
 
-.hero-top {
-  max-width: 720px;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-feature-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-polaroid {
+  width: 260px;
+}
+
+.hero-photo-frame {
+  aspect-ratio: 4 / 5;
 }
 
 .hero-name {
@@ -467,8 +487,8 @@ a {
 }
 
 .org-logo {
-  width: 44px;
-  height: 36px;
+  width: 48px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -477,14 +497,54 @@ a {
   color: var(--ink);
 }
 
-.logo-ibm {
+.logo-plate-wide {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 7px;
-  padding: 2px;
+  padding: 5px 6px;
 }
 
-.logo-capitol,
+.logo-plate-clean {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px;
+}
+
+.logo-plate-md {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 5px;
+}
+
+.org-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.img-ibm {
+  width: 38px;
+  height: auto;
+}
+
+.img-square {
+  width: 30px;
+  height: 30px;
+}
+
+.img-gt {
+  width: 34px;
+  height: auto;
+}
+
+.img-maryland {
+  width: 38px;
+  height: auto;
+}
+
 .logo-1gg {
   background: var(--bg-elev);
   border-radius: 8px;
@@ -624,6 +684,17 @@ a {
   font-family: 'Fraunces', Georgia, serif;
 }
 
+.pr-badge-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .pr-lock {
   color: var(--muted);
   display: inline-flex;
@@ -661,26 +732,148 @@ a {
    Outside the screen + Certifications WITH LOGOS
    ========================================================================== */
 
-.hobbies-line {
+/* ==========================================================================
+   Outside the screen — Fun Bento (DJ vinyl, Half Marathon, Travel, SGA)
+   ========================================================================== */
+
+.life-bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-  padding: 24px 0 34px;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  padding: 22px 0 28px;
   border-bottom: 1px solid var(--line);
 }
 
-.hobby-title {
-  margin: 0 0 4px;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 19px;
+.life-card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.life-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  color: var(--accent);
   font-weight: 500;
 }
 
-.hobby-note {
+.life-card-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.life-card-note {
   margin: 0;
   font-size: 13.5px;
   color: var(--ink-2);
   line-height: 1.5;
+}
+
+/* Spinning vinyl */
+.music-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-disc {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #1a1815 0px,
+      #1a1815 2px,
+      #2d2924 2.5px,
+      #1a1815 4px
+    );
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.vinyl-disc.is-spinning {
+  animation: spinSlow 4.5s linear infinite;
+}
+
+.vinyl-center {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #faf7f0;
+  box-shadow: inset 0 0 0 5px var(--accent);
+}
+
+.artist-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.artist-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Half marathon */
+.run-stat-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.run-big {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.run-unit {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.run-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.run-bar-fill {
+  width: 34%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--amber));
 }
 
 .certs-block {
@@ -713,15 +906,27 @@ a {
 }
 
 .cert-logo-box {
-  height: 30px;
+  height: 36px;
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   color: var(--ink);
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 4px 8px;
 }
 
 .cert-svg {
-  height: 28px;
+  height: 26px;
   width: auto;
+  display: block;
+}
+
+.cert-img {
+  max-height: 26px;
+  max-width: 100%;
+  object-fit: contain;
   display: block;
 }
 
@@ -934,6 +1139,47 @@ a {
   color: var(--ink-2);
 }
 
+.drawer-action-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.drawer-video-block {
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0d0c0b;
+}
+
+.video-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.video-short {
+  max-width: 310px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .coursework-notice {
   display: flex;
   align-items: flex-start;
@@ -1144,18 +1390,45 @@ a {
 }
 
 .ulcd-cell.is-belt { background: #292521; border: 1px solid #3c362f; }
-.ulcd-cell.is-duck { background: #e2b259; color: #141210; }
-.ulcd-cell.is-box { background: #22302c; border: 1px dashed #58b89f; color: #58b89f; }
+.ulcd-cell.is-duck-cell { background: #141210; border: 1px solid #ffdd0044; }
+.ulcd-cell.is-cardboard-box { background: #141210; border: 2px solid #D2691E; }
 
-.part-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  color: #141210;
+.pixel-sprite {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  padding: 2px;
+}
+
+.sprite-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.legend-px {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #141210;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
 }
 
 .control-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -1183,14 +1456,24 @@ a {
    ========================================================================== */
 
 @media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-feature-wrap {
+    justify-content: flex-start;
+  }
+  .hero-polaroid {
+    width: 220px;
+  }
   .polaroid-strip {
     grid-template-columns: repeat(3, 1fr);
   }
   .certs-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  .hobbies-line {
-    grid-template-columns: repeat(2, 1fr);
+  .life-bento {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1215,12 +1498,9 @@ a {
   }
   .polaroid-strip,
   .certs-grid,
-  .hobbies-line,
-  .ulcd-layout,
   .drawer-metrics {
     grid-template-columns: repeat(2, 1fr);
   }
-  .hobbies-line,
   .ulcd-layout {
     grid-template-columns: 1fr;
   }
