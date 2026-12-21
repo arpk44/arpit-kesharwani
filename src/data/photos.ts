@@ -68,7 +68,7 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     id: 'trophy',
     src: 'photos/trophy.jpg',
     caption: 'Celebration mode',
-    subcaption: 'For funsies',
+    subcaption: 'For fun',
     aspect: 'portrait',
     rotation: 1.7,
     objectPosition: 'center 30%',

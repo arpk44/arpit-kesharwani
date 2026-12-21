@@ -13,10 +13,10 @@ interface TravelDrawerProps {
 }
 
 const REGION_TABS: { id: TravelRegion; label: string; center: [number, number]; scale: number }[] = [
-  { id: 'all', label: 'World (33)', center: [10, 26], scale: 122 },
-  { id: 'na', label: 'US & Canada (21)', center: [-82, 39], scale: 520 },
+  { id: 'all', label: 'World (43)', center: [10, 26], scale: 122 },
+  { id: 'na', label: 'US & Canada (27)', center: [-82, 39], scale: 520 },
   { id: 'emea', label: 'Europe & ME (5)', center: [28, 40], scale: 360 },
-  { id: 'asia', label: 'India & Japan (7)', center: [105, 27], scale: 340 },
+  { id: 'asia', label: 'India & Japan (11)', center: [105, 25], scale: 340 },
 ];
 
 export function TravelDrawer({ open, onClose }: TravelDrawerProps) {
@@ -86,13 +86,13 @@ export function TravelDrawer({ open, onClose }: TravelDrawerProps) {
         <div className="drawer-content">
           <h2 className="drawer-title">Places I’ve been</h2>
           <p className="drawer-subtitle">
-            33 cities across 8 countries — from Agra &amp; Tokyo to Georgetown sunsets and
-            Montreal weekends.
+            43 cities across 8 countries — from Agra, Mysore &amp; Tokyo to Ocean City sunsets,
+            Toronto, and Montreal weekends.
           </p>
 
           <div className="drawer-metrics travel-stats">
             <div className="drawer-metric-cell">
-              <span className="drawer-metric-val">33</span>
+              <span className="drawer-metric-val">{TRAVEL_CITIES.length}</span>
               <span className="drawer-metric-lbl mono">Cities</span>
             </div>
             <div className="drawer-metric-cell">

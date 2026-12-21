@@ -11,7 +11,7 @@ export function DjDeck({ onOpenMusic }: DjDeckProps) {
       type="button"
       className="life-card life-music life-clickable"
       onClick={onOpenMusic}
-      aria-label="Open Spotify playlist and 2026 top songs"
+      aria-label="Explore Arpit's music, playlist, and concerts"
     >
       <div className="music-top">
         <div className="vinyl-disc is-spinning">
@@ -22,7 +22,7 @@ export function DjDeck({ onOpenMusic }: DjDeckProps) {
 
         <div className="music-head">
           <span className="life-kicker mono">
-            <Disc3 size={12} /> SPOTIFY · LEARNING TO DJ
+            <Disc3 size={12} /> MUSIC · CONCERTS · DJING
           </span>
           <h3 className="life-card-title">On heavy rotation</h3>
         </div>
@@ -34,15 +34,16 @@ export function DjDeck({ onOpenMusic }: DjDeckProps) {
 
       <div className="artist-row">
         {PROFILE.favoriteArtists.map((artist) => (
-          <span key={artist} className="artist-pill">
-            {artist}
+          <span key={artist.name} className="artist-pill">
+            <img src={artist.image} alt={artist.name} className="artist-avatar" />
+            {artist.name}
           </span>
         ))}
       </div>
 
       <p className="life-card-note">
-        Click to play my Spotify playlist &amp; see my top 3 songs of 2026 — concerts,
-        late-night sets, and mixing pop hooks with house energy.
+        I love listening to music, going to different concerts, and I am currently learning to
+        DJ. Click here to explore.
       </p>
     </button>
   );

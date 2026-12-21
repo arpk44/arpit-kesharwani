@@ -270,7 +270,7 @@ export default function App() {
             >
               <div className="life-card-top-row">
                 <span className="life-kicker mono">
-                  <Compass size={12} /> 33 CITIES · 8 COUNTRIES
+                  <Compass size={12} /> 43 CITIES · 8 COUNTRIES
                 </span>
                 <span className="card-open-arrow">
                   <ArrowUpRight size={16} />
@@ -287,8 +287,8 @@ export default function App() {
                 ))}
               </div>
               <p className="life-card-note">
-                Click to open my interactive world map — from Tokyo, Agra &amp; Dubai to Paris,
-                Montreal, Miami &amp; Chicago.
+                Click to open my interactive world map &amp; travel photos — Tokyo, Agra, Dubai,
+                Paris, Toronto, Miami, Chicago &amp; more.
               </p>
             </button>
 

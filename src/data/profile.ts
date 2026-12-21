@@ -44,7 +44,7 @@ export const PROFILE = {
   timezone: 'America/New_York',
   school: 'Georgia Tech',
   gradDate: 'May 2028',
-  italicTagline: 'security, hardware & big-picture problems.',
+  italicTagline: 'security, hardware & everything in between.',
   shortBio: "Computer Engineering @ Georgia Tech '28 · Incoming Spring 2026 Co-Op @ IBM",
   resumePdfPath: 'resume/Arpit_Kesharwani_Resume.pdf',
   contact: {
@@ -56,7 +56,65 @@ export const PROFILE = {
     github: 'https://github.com/arpk44',
     githubDisplay: 'github.com/arpk44',
   },
-  favoriteArtists: ['Olivia Rodrigo', 'Malcolm Todd', 'John Summit'],
+  favoriteArtists: [
+    {
+      name: 'Olivia Rodrigo',
+      image:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/200x200bb.jpg',
+    },
+    {
+      name: 'Malcolm Todd',
+      image:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e4/67/a8/e467a893-a409-5cdf-ab04-07ed36498c8f/196871385459.jpg/200x200bb.jpg',
+    },
+    {
+      name: 'John Summit',
+      image:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/2a/b9/3e2ab937-0ea6-c02b-3c57-afe28f9aa2a2/198704984693_Cover.jpg/200x200bb.jpg',
+    },
+  ],
+  topSongs2026: [
+    {
+      rank: '01',
+      title: 'The Cure',
+      artist: 'Olivia Rodrigo',
+      cover:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/200x200bb.jpg',
+      previewUrl:
+        'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/10/4b/fe104b51-350e-0d09-1293-e8b1bb35c4a0/mzaf_12526264002329817464.plus.aac.p.m4a',
+      spotifyUrl: 'https://open.spotify.com/search/The%20Cure%20Olivia%20Rodrigo',
+    },
+    {
+      rank: '02',
+      title: "Don't Believe It",
+      artist: 'John Summit',
+      cover:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/2a/b9/3e2ab937-0ea6-c02b-3c57-afe28f9aa2a2/198704984693_Cover.jpg/200x200bb.jpg',
+      previewUrl:
+        'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/a7/02/4ba702ac-51be-c305-7e53-9d77140a28c4/mzaf_6853509847168773396.plus.aac.p.m4a',
+      spotifyUrl: 'https://open.spotify.com/search/Dont%20Believe%20It%20John%20Summit',
+    },
+    {
+      rank: '03',
+      title: 'Hot in NY',
+      artist: 'Malcolm Todd',
+      cover:
+        'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e4/67/a8/e467a893-a409-5cdf-ab04-07ed36498c8f/196871385459.jpg/200x200bb.jpg',
+      previewUrl:
+        'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/de/0d/82de0d33-922b-1323-4c68-60ec0d8440ab/mzaf_15235344845514241919.plus.aac.p.m4a',
+      spotifyUrl: 'https://open.spotify.com/search/Hot%20in%20NY%20Malcolm%20Todd',
+    },
+  ],
+  concertsSeen: [
+    'Sombr',
+    'Joshua Bassett',
+    'Daniel Caesar',
+    'Lil Mosey',
+    'Bruno Mars',
+    'Malcolm Todd',
+    'John Summit',
+  ],
+  concertsNext: ['Zedd', 'Gracie Abrams'],
   travelSpots: [
     { city: 'Miami', tag: 'MIA · FL' },
     { city: 'Chicago', tag: 'ORD · IL' },

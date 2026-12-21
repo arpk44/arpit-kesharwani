@@ -920,12 +920,37 @@ html[data-theme='dark'] .cert-goldman { filter: brightness(1.28) saturate(1.08);
 }
 
 .artist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 3px 11px 3px 4px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.artist-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-avatar-lg {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.top-artist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* Half marathon */
@@ -1033,21 +1058,96 @@ html[data-theme='dark'] .cert-goldman { filter: brightness(1.28) saturate(1.08);
 .song-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 4px;
+  gap: 12px;
+  padding: 10px 4px;
   border-bottom: 1px solid var(--line);
 }
 
-.song-rank {
-  font-size: 11px;
-  color: var(--accent);
-  min-width: 24px;
+.song-row.is-playing {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 10px 8px;
+}
+
+.song-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fffefb;
+  flex-shrink: 0;
+}
+
+.song-cover {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .song-meta {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1px;
+}
+
+.song-spotify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.song-spotify-link:hover {
+  color: var(--accent);
+}
+
+.concerts-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.concert-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cg-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.concert-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.concert-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink-2);
+}
+
+.concert-pill.is-next {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .song-meta strong {
