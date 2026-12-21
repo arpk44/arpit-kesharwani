@@ -27,6 +27,8 @@ import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeSection } from './components/ResumeSection';
 import { CertLogo, OrgLogo } from './components/BrandLogos';
 import { DjDeck } from './components/DjDeck';
+import { MusicDrawer } from './components/MusicDrawer';
+import { TravelDrawer } from './components/TravelDrawer';
 
 const TRACK_FILTERS: { id: TrackId | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -43,6 +45,8 @@ export default function App() {
   const [activeTrack, setActiveTrack] = useState<TrackId | 'all'>('all');
   const [expandedExp, setExpandedExp] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [musicOpen, setMusicOpen] = useState(false);
+  const [travelOpen, setTravelOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [atlTime, setAtlTime] = useState('');
 
@@ -241,7 +245,7 @@ export default function App() {
           </div>
 
           <div className="life-bento">
-            <DjDeck />
+            <DjDeck onOpenMusic={() => setMusicOpen(true)} />
 
             <div className="life-card life-run">
               <span className="life-kicker mono">NEXT MILESTONE</span>
@@ -258,10 +262,20 @@ export default function App() {
               </p>
             </div>
 
-            <div className="life-card">
-              <span className="life-kicker mono">
-                <Compass size={12} /> FAVORITE STOPS
-              </span>
+            <button
+              type="button"
+              className="life-card life-clickable"
+              onClick={() => setTravelOpen(true)}
+              aria-label="Open interactive travel map of 33 cities"
+            >
+              <div className="life-card-top-row">
+                <span className="life-kicker mono">
+                  <Compass size={12} /> 33 CITIES · 8 COUNTRIES
+                </span>
+                <span className="card-open-arrow">
+                  <ArrowUpRight size={16} />
+                </span>
+              </div>
               <h3 className="life-card-title">Traveling</h3>
               <div className="stamp-row">
                 {PROFILE.travelSpots.map((spot) => (
@@ -273,10 +287,10 @@ export default function App() {
                 ))}
               </div>
               <p className="life-card-note">
-                Always down for new cities, bridge hikes, Georgetown sunsets, and spontaneous
-                weekend trips.
+                Click to open my interactive world map — from Tokyo, Agra &amp; Dubai to Paris,
+                Montreal, Miami &amp; Chicago.
               </p>
-            </div>
+            </button>
 
             <div className="life-card">
               <span className="life-kicker mono">
@@ -356,6 +370,9 @@ export default function App() {
         onPrev={() => cycleProject(-1)}
         onNext={() => cycleProject(1)}
       />
+
+      <MusicDrawer open={musicOpen} onClose={() => setMusicOpen(false)} />
+      <TravelDrawer open={travelOpen} onClose={() => setTravelOpen(false)} />
     </div>
   );
 }

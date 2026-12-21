@@ -4,14 +4,14 @@ export function OrgLogo({ id }: { id: string }) {
   switch (id) {
     case 'ibm':
       return (
-        <div className="org-logo logo-plate" aria-label="IBM logo">
+        <div className="org-logo logo-transparent" aria-label="IBM logo">
           <img src={logoUrl('ibm.png')} alt="IBM" className="org-logo-img img-ibm" />
         </div>
       );
 
     case 'md-chamber':
       return (
-        <div className="org-logo logo-plate" aria-label="Maryland Chamber of Commerce emblem">
+        <div className="org-logo logo-transparent" aria-label="Maryland Chamber of Commerce emblem">
           <img
             src={logoUrl('md-chamber.png')}
             alt="Maryland Chamber of Commerce"
@@ -24,14 +24,14 @@ export function OrgLogo({ id }: { id: string }) {
     case 'sys-sec-lab':
     case 'gt-sga':
       return (
-        <div className="org-logo logo-plate" aria-label="Georgia Tech logo">
+        <div className="org-logo logo-transparent" aria-label="Georgia Tech logo">
           <img src={logoUrl('gt.png')} alt="Georgia Tech" className="org-logo-img img-gt" />
         </div>
       );
 
     case 'sen-hester':
       return (
-        <div className="org-logo logo-plate" aria-label="State of Maryland logo">
+        <div className="org-logo logo-md-adaptive" aria-label="State of Maryland logo">
           <img
             src={logoUrl('maryland.png')}
             alt="State of Maryland"
@@ -67,8 +67,8 @@ export function CertLogo({ issuer }: { issuer: string }) {
   switch (issuer) {
     case 'Cisco':
       return (
-        <svg viewBox="0 0 64 34" className="cert-svg" aria-label="Cisco logo">
-          <g fill="#0A4557">
+        <svg viewBox="0 0 64 34" className="cert-svg logo-cisco" aria-label="Cisco logo">
+          <g className="cisco-bars">
             <rect x="6" y="11" width="2.8" height="6" rx="1.4" />
             <rect x="12" y="7.5" width="2.8" height="10" rx="1.4" />
             <rect x="18" y="2" width="2.8" height="16.5" rx="1.4" />
@@ -83,7 +83,7 @@ export function CertLogo({ issuer }: { issuer: string }) {
             x="31.5"
             y="30.5"
             textAnchor="middle"
-            fill="#C01130"
+            className="cisco-word"
             fontFamily="'DM Sans', Arial, sans-serif"
             fontWeight="700"
             fontSize="11.5"
@@ -117,7 +117,7 @@ export function CertLogo({ issuer }: { issuer: string }) {
             fontFamily="Georgia, serif"
             fontWeight="700"
             fontSize="15"
-            fill="#1A1815"
+            fill="currentColor"
           >
             pwc
           </text>
@@ -127,8 +127,8 @@ export function CertLogo({ issuer }: { issuer: string }) {
     case 'Vista Equity Partners':
     default:
       return (
-        <svg viewBox="0 0 68 30" className="cert-svg" aria-label="Vista Equity Partners logo">
-          <path d="M10 6h4.4l4.5 11.2L23.4 6h4.4l-6.8 16h-4.2L10 6Z" fill="#0F4C5C" />
+        <svg viewBox="0 0 68 30" className="cert-svg logo-vista" aria-label="Vista Equity Partners logo">
+          <path d="M10 6h4.4l4.5 11.2L23.4 6h4.4l-6.8 16h-4.2L10 6Z" className="vista-mark" />
           <text
             x="45"
             y="14"
@@ -137,7 +137,7 @@ export function CertLogo({ issuer }: { issuer: string }) {
             fontWeight="700"
             fontSize="8"
             letterSpacing="1.1"
-            fill="#0F4C5C"
+            className="vista-mark"
           >
             VISTA
           </text>
@@ -148,7 +148,8 @@ export function CertLogo({ issuer }: { issuer: string }) {
             fontFamily="'DM Sans', sans-serif"
             fontSize="5"
             letterSpacing="0.8"
-            fill="#3A3F47"
+            fill="currentColor"
+            opacity="0.72"
           >
             EQUITY
           </text>
