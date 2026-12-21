@@ -17,16 +17,16 @@ export function OrgLogo({ id }: { id: string }) {
               </mask>
             </defs>
             <g mask="url(#ibm-stripes)" fill="#1F70C1">
-              <rect x="2" y="0" width="12" height="26" />
               <text
-                x="18"
+                x="32"
                 y="22.5"
+                textAnchor="middle"
                 fontFamily="Georgia, 'Times New Roman', serif"
                 fontWeight="900"
                 fontSize="26"
-                letterSpacing="-1.2"
+                letterSpacing="0.5"
               >
-                BM
+                IBM
               </text>
             </g>
           </svg>
