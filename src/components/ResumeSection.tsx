@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Printer, Sparkles } from 'lucide-react';
+import { Printer } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EXPERIENCES,
-  LEADERSHIP,
   PROFILE,
   PROJECTS,
   RESUME_TRACKS,
@@ -25,22 +24,20 @@ export function ResumeSection() {
     .map((id) => PROJECTS.find((p) => p.id === id))
     .filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
 
+  const leadership = EXPERIENCES.filter((e) => e.kind === 'leadership');
+
   return (
     <section id="resume" className="section container">
       <div className="section-head no-print">
         <div>
-          <span className="section-index mono">05 — RESUME STUDIO</span>
-          <h2 className="section-title serif">Tailored spec sheet, strictly one page.</h2>
+          <span className="section-kicker mono">04 · RESUME</span>
+          <h2 className="section-title">One page, tailored to the role.</h2>
         </div>
-        <button
-          className="btn-primary mono"
-          onClick={() => window.print()}
-        >
+        <button className="btn-primary" onClick={() => window.print()}>
           <Printer size={14} /> Print / Save PDF
         </button>
       </div>
 
-      {/* Lens Switcher */}
       <div className="resume-toolbar no-print">
         <div className="filter-row" role="tablist" aria-label="Resume focus track">
           {LENSES.map((id) => (
@@ -48,30 +45,27 @@ export function ResumeSection() {
               key={id}
               role="tab"
               aria-selected={lens === id}
-              className={`filter-pill mono ${lens === id ? 'is-active' : ''}`}
+              className={`filter-pill ${lens === id ? 'is-active' : ''}`}
               onClick={() => setLens(id)}
             >
               {RESUME_TRACKS[id].label}
             </button>
           ))}
         </div>
-        <span className="resume-lens-note mono">
-          <Sparkles size={12} /> {config.subtitle}
-        </span>
+        <span className="resume-hint">{config.subtitle}</span>
       </div>
 
-      {/* Crisp Printable 1-Page Sheet */}
       <div className="resume-sheet">
         <div className="rs-header">
           <div>
-            <h3 className="rs-name serif">{PROFILE.name}</h3>
+            <h3 className="rs-name">{PROFILE.name}</h3>
             <p className="rs-summary">{config.summary}</p>
           </div>
           <div className="rs-contact mono">
             <span>{PROFILE.contact.email}</span>
             <span>{PROFILE.contact.phone}</span>
             <span>{PROFILE.contact.linkedinDisplay}</span>
-            <span>{PROFILE.location}</span>
+            <span>{PROFILE.contact.githubDisplay}</span>
           </div>
         </div>
 
@@ -130,29 +124,27 @@ export function ResumeSection() {
           ))}
         </div>
 
-        {config.includeLeadership && (
-          <div className="rs-block">
-            <h4 className="rs-sec mono">LEADERSHIP</h4>
-            {LEADERSHIP.map((lead) => (
-              <div key={lead.id} className="rs-entry">
-                <div className="rs-row">
-                  <div>
-                    <strong>{lead.org}</strong> · <em>{lead.role}</em>
-                  </div>
-                  <span className="rs-date mono">{lead.dates}</span>
+        <div className="rs-block">
+          <h4 className="rs-sec mono">LEADERSHIP</h4>
+          {leadership.map((lead) => (
+            <div key={lead.id} className="rs-entry">
+              <div className="rs-row">
+                <div>
+                  <strong>{lead.company}</strong> · <em>{lead.role}</em>
                 </div>
-                <ul className="rs-bullets">
-                  <li>{lead.bullets[0]}</li>
-                </ul>
+                <span className="rs-date mono">{lead.dates}</span>
               </div>
-            ))}
-          </div>
-        )}
+              <ul className="rs-bullets">
+                <li>{lead.impact}</li>
+              </ul>
+            </div>
+          ))}
+        </div>
 
         <div className="rs-block rs-block-last">
-          <h4 className="rs-sec mono">TECHNICAL SKILLS &amp; CERTIFICATIONS</h4>
+          <h4 className="rs-sec mono">SKILLS &amp; CERTIFICATIONS</h4>
           <div className="rs-skills">
-            {SKILLS_GROUPS.slice(0, 3).map((grp) => (
+            {SKILLS_GROUPS.map((grp) => (
               <p key={grp.label}>
                 <strong>{grp.label}:</strong> {grp.items.join(', ')}
               </p>

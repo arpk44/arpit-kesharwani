@@ -1,4 +1,4 @@
-export type TrackId = 'hardware' | 'security' | 'ai' | 'algorithms';
+export type TrackId = 'security' | 'systems' | 'ai';
 export type ResumeLens = 'master' | 'compe' | 'cyber' | 'consulting';
 
 export interface ExperienceItem {
@@ -9,23 +9,20 @@ export interface ExperienceItem {
   location: string;
   dates: string;
   status?: 'incoming' | 'current';
-  tracks: TrackId[];
-  summary: string;
+  kind: 'work' | 'leadership';
+  impact: string;
   bullets: string[];
   tags: string[];
-  relatedProjectIds?: string[];
-  links?: { label: string; href: string }[];
 }
 
 export interface ProjectItem {
   id: string;
-  refDes: string; // Nod to Brandon Luo's schematic designators (e.g., U1..U6)
+  refDes: string;
   title: string;
   subtitle: string;
   context: string;
   date: string;
   tracks: TrackId[];
-  featured: boolean;
   privateCoursework?: boolean;
   metrics: { label: string; value: string }[];
   stack: string[];
@@ -37,34 +34,21 @@ export interface ProjectItem {
   diagramLabel: string;
 }
 
-export interface LeadershipItem {
-  id: string;
-  org: string;
-  role: string;
-  dates: string;
-  highlight: string;
-  bullets: string[];
-  tags: string[];
-}
-
 export interface CertificationItem {
   name: string;
   issuer: string;
-  category: 'Security' | 'Networking' | 'Finance & Risk' | 'AI';
 }
 
-export interface InterestCard {
+export interface HobbyItem {
   id: string;
-  label: string;
-  index: string;
-  description: string;
-  detail: string;
+  title: string;
+  tag: string;
+  note: string;
 }
 
 export const PROFILE = {
   name: 'Arpit Kesharwani',
-  firstName: 'Arpit',
-  handle: '~/arpit_kesharwani_',
+  shortName: 'Arpit',
   monogram: 'AK',
   location: 'Atlanta, GA',
   timezone: 'America/New_York',
@@ -77,13 +61,16 @@ export const PROFILE = {
     'Computer Hardware & Emerging Architecture (CHEA)',
   ],
   incomingBadge: 'Incoming @ IBM',
-  tagline: 'Building across silicon, security, and policy.',
+  headline: 'Building secure systems from silicon to strategy.',
   intro:
-    'Computer Engineering student at Georgia Tech working where low-level systems, hardware verification, and AI strategy meet real-world impact.',
-  aboutParagraphs: [
-    'I grew up fascinated by both how machines actually execute at the transistor and packet level and how policy decisions shape the technology people depend on. That split curiosity brought me to Georgia Tech for Computer Engineering — concentrating in Cybersecurity and Computer Hardware & Emerging Architecture.',
-    'One afternoon I am writing synthesizable Verilog RTL for a security-oriented RISC-V datapath or fuzzing C parsers in libVLC; the next I am turning 150+ economic competitiveness metrics into an AI policy platform for legislators or mentoring first-generation students through college admissions.',
-    'Outside the lab and IDE, you can find me running through Midtown, keeping up with government and politics, digging through music playlists, or planning the next trip.',
+    "Georgia Tech Computer Engineering ('28) working across cybersecurity, low-level hardware/software systems, data analysis, and tech consulting. Off the clock: running, traveling, live music & raves, and Student Government.",
+  focusAreas: [
+    'Cybersecurity',
+    'Computer Science',
+    'Hardware / SW Systems (C · RISC-V · Embedded)',
+    'Data Analysis',
+    'Tech Consulting',
+    'Student Gov',
   ],
   contact: {
     email: 'akesharwani3@gatech.edu',
@@ -91,86 +78,32 @@ export const PROFILE = {
     phoneHref: 'tel:+14107776246',
     linkedin: 'https://www.linkedin.com/in/arpitkesharwani1',
     linkedinDisplay: 'linkedin.com/in/arpitkesharwani1',
+    github: 'https://github.com/arpk44',
+    githubDisplay: 'github.com/arpk44',
   },
   coursework: [
-    'Data Structures & Algorithms (CS 1332)',
-    'Programming Hardware/Software Systems (ECE 2035)',
+    'CS 1332 Data Structures & Algorithms',
+    'ECE 2035 Programming Hardware/Software Systems (C, RISC-V assembly, memory, embedded real-time systems)',
     'Digital Design',
     'Circuit Analysis',
-    'Object-Oriented Programming',
-    'Discrete Mathematics',
     'Linear Algebra',
-    'Differential Equations',
-    'Physics I & II (E&M)',
-  ],
-  campusClubs: [
-    'Undergraduate Consulting Club @ GT',
-    'Georgia Tech Student Government Association',
-    'Big Data Big Impact',
+    'Discrete Math',
   ],
 };
-
-export const TOPOLOGY_LAYERS: {
-  id: TrackId;
-  code: string;
-  label: string;
-  sublabel: string;
-  node: string;
-  highlights: string[];
-  targetSection: string;
-}[] = [
-  {
-    id: 'hardware',
-    code: 'L1',
-    label: 'Silicon & Embedded',
-    sublabel: 'Verilog RTL · RISC-V · FPGA · ESP32/C',
-    node: 'U1',
-    highlights: ['Secure HW Lab', "Duckie Joe's", 'DiscoBerry'],
-    targetSection: 'projects',
-  },
-  {
-    id: 'security',
-    code: 'L2',
-    label: 'Security & Verification',
-    sublabel: 'libFuzzer · OSS-CRS · Fraud Engines · VLANs',
-    node: 'U2',
-    highlights: ['Sys Security Lab', 'Care Circle', 'Net Infra'],
-    targetSection: 'experience',
-  },
-  {
-    id: 'algorithms',
-    code: 'L3',
-    label: 'Systems & Algorithms',
-    sublabel: 'Graphs · Union-Find · Dijkstra · MST',
-    node: 'U3',
-    highlights: ['WaddleWorks', 'SQLite Schema', 'FreeRTOS'],
-    targetSection: 'projects',
-  },
-  {
-    id: 'ai',
-    code: 'L4',
-    label: 'AI, Data & Policy',
-    sublabel: 'Gemini API · RAG · Policy Research · Consulting',
-    node: 'U4',
-    highlights: ['MD Chamber', 'Sen. Hester', 'Eventide AI'],
-    targetSection: 'experience',
-  },
-];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'ibm',
     company: 'IBM',
     shortCode: 'IBM',
-    role: 'Incoming — Role details updating soon',
+    role: 'Incoming — Details coming soon',
     location: 'United States',
     dates: 'Upcoming',
     status: 'incoming',
-    tracks: ['hardware', 'security', 'ai', 'algorithms'],
-    summary:
-      'Joining IBM next — excited to build at the intersection of enterprise systems, engineering, and real-world client impact.',
+    kind: 'work',
+    impact: 'Joining IBM next to work at the intersection of enterprise engineering and real-world client impact.',
     bullets: [
-      'Accepted offer to join IBM (exact role title, team, and start term to be added once finalized).',
+      'Accepted offer to join IBM (exact role title, team, and start term to be updated once finalized).',
     ],
     tags: ['Incoming', 'Enterprise Tech'],
   },
@@ -180,17 +113,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortCode: 'MCC',
     role: 'Software Engineering & Consulting Intern',
     location: 'Annapolis, MD',
-    dates: 'Jun 2026 — Aug 2026',
-    tracks: ['ai', 'algorithms'],
-    summary:
-      'Built an AI-powered legislative and economic intelligence platform so Chamber leadership and lawmakers could query statewide competitiveness data in plain English.',
+    dates: 'Jun – Aug 2026',
+    kind: 'work',
+    impact: 'Built a plain-English AI policy platform over 150+ economic metrics — cutting research time from hours to minutes.',
     bullets: [
-      'Developed a full-stack natural language query tool (Python, Pandas, Streamlit, Gemini API) enabling legislators and staff to query legislative and economic data in plain English, cutting research time from hours to minutes.',
-      'Designed automated data pipelines to ingest, clean, and structure 150+ economic metrics across 9 competitiveness domains, engineering retrieval logic grounded directly in the underlying dataset.',
-      'Architected a normalized SQLite schema with URL canonicalization and unique constraints to deduplicate scraped records, and built a BeautifulSoup scraper to auto-summarize and catalog 70+ web sources on ingest.',
-      'Delivered strategic recommendations on tax policy, workforce development, and regulatory reform benchmarked against peer states.',
+      'Developed a full-stack natural language query tool (Python, Pandas, Streamlit, Gemini API) so legislators and Chamber staff can query economic and legislative data directly.',
+      'Automated pipelines to clean and structure 150+ economic indicators across 9 competitiveness domains and ground Gemini responses in real data.',
+      'Architected a normalized SQLite schema with URL canonicalization and a BeautifulSoup scraper to deduplicate and summarize 70+ web sources on ingest.',
+      'Benchmarked peer states to deliver tax, workforce, and regulatory reform recommendations to Chamber leadership.',
     ],
-    tags: ['Python', 'Pandas', 'Streamlit', 'Gemini API', 'SQLite', 'BeautifulSoup'],
+    tags: ['Python', 'Pandas', 'Streamlit', 'Gemini API', 'SQLite'],
   },
   {
     id: 'secure-hw-lab',
@@ -198,17 +130,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortCode: 'SHL',
     role: 'Undergraduate Researcher',
     location: 'Atlanta, GA',
-    dates: 'Sep 2026 — Present',
+    dates: 'Sep 2026 – Present',
     status: 'current',
-    tracks: ['hardware', 'security'],
-    summary:
-      'Designing and verifying security-oriented arithmetic hardware in Verilog RTL for a RISC-V microcontroller targeting FPGA deployment.',
+    kind: 'work',
+    impact: 'Designing synthesizable Verilog RTL for a security-oriented RISC-V arithmetic datapath targeting FPGA.',
     bullets: [
-      'Developing synthesizable Verilog RTL for a pseudorandom full adder (PRFA), a security-oriented arithmetic datapath for a RISC-V system, paired with self-checking testbenches verifying correctness across 32+ logic scenarios.',
-      'Integrating custom RTL modules into a RISC-V microcontroller and validating system-level behavior via simulation and Intel Quartus synthesis, analyzing truth-table resource utilization and FPGA optimization tradeoffs.',
-      'Collaborating across a cross-functional research team to apply hypothesis-driven verification methodologies and uncover edge-case failures prior to system integration.',
+      'Developing Verilog RTL for a pseudorandom full adder (PRFA) with self-checking testbenches validating 32+ logic scenarios prior to integration.',
+      'Integrating custom modules into a RISC-V microcontroller and validating system-level behavior via simulation and Intel Quartus synthesis, analyzing FPGA resource utilization tradeoffs.',
     ],
-    tags: ['Verilog RTL', 'RISC-V', 'Quartus', 'FPGA', 'Hardware Verification'],
+    tags: ['Verilog RTL', 'RISC-V', 'FPGA', 'Quartus'],
   },
   {
     id: 'sys-sec-lab',
@@ -216,17 +146,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortCode: 'SSSL',
     role: 'Undergraduate Researcher',
     location: 'Atlanta, GA',
-    dates: 'Jan 2026 — Present',
+    dates: 'Jan 2026 – Present',
     status: 'current',
-    tracks: ['security', 'ai'],
-    summary:
-      'Contributing architecture documentation to OSS-CRS (an AI vulnerability-discovery framework) and building custom fuzzing harnesses to uncover memory-safety bugs in libVLC.',
+    kind: 'work',
+    impact: 'Authored 4 custom libFuzzer harnesses for libVLC and 15+ architecture diagrams for OSS-CRS.',
     bullets: [
-      'Engineered architecture documentation for OSS-CRS, an AI cybersecurity framework for automated vulnerability discovery, authoring 15+ UML diagrams across 8+ modules (Builder Sidecar, LiteLLM Proxy, etc.) to accelerate developer onboarding.',
-      'Performed manual security review across 20+ libVLC source files and authored 4 custom libFuzzer harnesses (including URL parser and HTTP cookie parser targets) transforming raw byte mutations into structured parser inputs.',
-      'Uncovered memory-safety and logic vulnerabilities through coverage-guided fuzzing and systematic input-boundary analysis.',
+      'Performed manual security review of 20+ libVLC source files and built 4 custom libFuzzer harnesses (URL parser, HTTP cookie parser, etc.) uncovering memory-safety and logic vulnerabilities.',
+      'Engineered architecture documentation for OSS-CRS, an AI automated vulnerability-discovery framework, authoring 15+ UML diagrams across 8+ modules.',
     ],
-    tags: ['libFuzzer', 'C / C++', 'OSS-CRS', 'UML', 'Vulnerability Research'],
+    tags: ['libFuzzer', 'C / C++', 'OSS-CRS', 'UML'],
   },
   {
     id: 'sen-hester',
@@ -234,358 +162,279 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortCode: 'MGA',
     role: 'AI Research Intern & Consultant',
     location: 'Ellicott City, MD',
-    dates: 'Jun 2024 — Aug 2024',
-    tracks: ['ai', 'security'],
-    summary:
-      'Translated emerging AI cybersecurity, privacy, and election-integrity risks into legislative briefs supporting Maryland AI governance bills.',
+    dates: 'Jun – Aug 2024',
+    kind: 'work',
+    impact: 'Shaped AI cybersecurity and election-integrity recommendations supporting Maryland HB0184 & HB0145.',
     bullets: [
-      'Evaluated emerging AI risks across cybersecurity, privacy, and election integrity, benchmarking multi-state policy approaches to inform AI governance frameworks supporting Maryland HB0184 and HB0145.',
-      'Synthesized research on AI regulation, misinformation, and deepfake threats into concise policy briefs and actionable recommendations for lawmakers and public-sector stakeholders.',
+      'Evaluated emerging AI risks across cybersecurity, privacy, and deepfake threats, benchmarking multi-state regulation for Maryland AI governance bills.',
+      'Translated complex technical risks into concise legislative briefs and strategic recommendations for policymakers.',
     ],
-    tags: ['AI Policy', 'Cybersecurity Risk', 'HB0184', 'HB0145', 'Stakeholder Briefs'],
+    tags: ['AI Policy', 'Risk', 'HB0184', 'HB0145'],
+  },
+  {
+    id: 'first-gen-guide',
+    company: '1st Generation Guide',
+    shortCode: '1GG',
+    role: 'Co-Founder',
+    location: 'Remote',
+    dates: 'Aug 2024 – Present',
+    status: 'current',
+    kind: 'leadership',
+    impact: 'Mentored 15+ first-gen and low-income students into top public, private, and Ivy League universities.',
+    bullets: [
+      'Co-founded an equitable admissions initiative offering mentorship, essay editing, and application strategy at zero barrier to entry.',
+    ],
+    tags: ['Co-Founder', 'Mentorship', 'Impact'],
+  },
+  {
+    id: 'gt-sga',
+    company: 'Georgia Tech Student Government',
+    shortCode: 'SGA',
+    role: 'Member · SGA Accelerator',
+    location: 'Atlanta, GA',
+    dates: 'Sep 2025 – Present',
+    status: 'current',
+    kind: 'leadership',
+    impact: 'Selected as 1 of 25 students; helped run fundraisers and flagship events serving 500+ students.',
+    bullets: [
+      'Supported 3+ fundraisers and coordinated programming, food, marketing, and logistics for Spring Final Stand (500+ Georgia Tech attendees).',
+    ],
+    tags: ['Student Gov', '500+ Students', 'Leadership'],
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'care-circle',
-    refDes: 'U1',
+    refDes: '01',
     title: 'Care Circle',
-    subtitle: 'Fraud-resilient payments microservice for an older-adult voice assistant',
+    subtitle: '4-layer fraud-detection payments microservice for an older-adult voice assistant.',
     context: 'HackGT 13',
     date: 'Sep 2026',
-    tracks: ['security', 'ai', 'algorithms'],
-    featured: true,
+    tracks: ['security', 'ai'],
     metrics: [
       { label: 'Scam Recall', value: '12 / 12' },
       { label: 'False Positives', value: '1 / 12' },
-      { label: 'Eval Scenarios', value: '24' },
-      { label: 'Defense Layers', value: '4' },
+      { label: 'Eval Set', value: '24 scenarios' },
+      { label: 'Layers', value: '4' },
     ],
     stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Twilio'],
-    diagramLabel: '4-LAYER RISK PIPELINE',
+    diagramLabel: 'FRAUD ENGINE',
     overview:
-      'Built at HackGT 13 as the payments and fraud-protection backend for a voice assistant designed to help older adults safely manage everyday purchases and requests.',
+      'Built at HackGT 13 as the payments and fraud-protection backend for a voice assistant protecting older adults from social-engineering scams.',
     problem:
-      'Older adults face disproportionate risk from social-engineering scams, urgent fake bills, and impersonated relatives. Naive single-threshold blockers either miss nuanced scams or annoy users by rejecting legitimate payments.',
+      'Naive single-threshold blockers either miss nuanced scams or frustrate users by rejecting legitimate bills and groceries.',
     architecture: [
-      'TypeScript + Fastify microservice backed by PostgreSQL for transactional state, spending history, and relationship graphs.',
-      'Layer 1 — Deterministic hard rules catching known blocklisted destinations, impossible amounts, and unverified rapid repeats.',
-      'Layer 2 — Scam-pattern classification flagging urgency language, gift-card/wire idioms, and social-engineering scripts.',
-      'Layer 3 — Personal spending baseline comparison detecting anomalous ticket sizes relative to each user’s history.',
-      'Layer 4 — Family relationship signals verifying whether the recipient is a trusted contact before auto-clearing.',
-      'High-risk payments enter a held state for family review via Twilio escalation rather than executing blindly.',
+      'TypeScript + Fastify microservice backed by PostgreSQL for transactional state and relationship graphs.',
+      'Layer 1 — Deterministic hard rules blocking known bad destinations and abnormal repeat velocity.',
+      'Layer 2 — Scam-pattern classification catching urgency, coercion, and impersonation cues.',
+      'Layer 3 — Personal spending baseline comparison flagging anomalous ticket sizes.',
+      'Layer 4 — Family relationship signals verifying trusted recipients before auto-clearing.',
+      'High-risk payments enter a held state and escalate to family review via Twilio.',
     ],
     outcomes: [
-      'Detected 12 of 12 simulated scam scenarios across a 24-scenario evaluation harness.',
-      'Maintained just 1 false positive on legitimate transactions, preserving day-to-day usability.',
-      'Cleanly separated scoring logic from payment execution so suspicious transfers fail closed.',
+      'Caught 12/12 scam scenarios across a 24-scenario evaluation harness with just 1 false positive.',
     ],
     demoType: 'fraud',
   },
   {
     id: 'duckie-joes-factory',
-    refDes: 'U2',
+    refDes: '02',
     title: "Duckie Joe's Factory",
-    subtitle: 'Real-time embedded arcade game on ESP32, FreeRTOS & 128×128 uLCD',
+    subtitle: 'Real-time C/FreeRTOS arcade game on ESP32 driving a 128×128 uLCD and speaker.',
     context: 'ECE 2035 · Coursework',
     date: 'Fall 2026',
-    tracks: ['hardware', 'algorithms'],
-    featured: true,
+    tracks: ['systems'],
     privateCoursework: true,
     metrics: [
-      { label: 'Frame Tick', value: '40 ms (25 FPS)' },
+      { label: 'Tick Rate', value: '40 ms / 25 FPS' },
       { label: 'Task Stack', value: '8 KB' },
-      { label: 'Levels', value: '1 — 3' },
-      { label: 'Hardware Bus', value: 'ESP32 + uLCD' },
+      { label: 'Levels', value: '1 – 3' },
+      { label: 'Target', value: 'ESP32 + uLCD' },
     ],
-    stack: ['C', 'ESP32', 'FreeRTOS', 'ESP-IDF', 'uLCD-4DGL', 'gptimer'],
-    diagramLabel: 'EMBEDDED LOOP / DLL BELT',
+    stack: ['C', 'ESP32', 'FreeRTOS', 'uLCD-4DGL', 'gptimer'],
+    diagramLabel: 'EMBEDDED / DLL',
     overview:
-      'An embedded factory-sorting arcade game engineered in C for ESP32 under FreeRTOS. You pilot Duckie Joe around a moving conveyor belt, picking up Gears, Springs, and Bolts to fill shifting box orders before the belt jams.',
+      'Built for ECE 2035 (Programming Hardware/Software Systems) — bridging C pointers, dynamic memory, peripheral I/O, and real-time FreeRTOS scheduling on an ESP32.',
     problem:
-      'Serial-driven 128×128 uLCD displays flicker badly if redrawn naively, while deterministic real-time gameplay needs debounced hardware inputs, safe dynamic memory cleanup, and responsive audio without blocking the frame loop.',
+      'Serial-driven 128×128 uLCD screens flicker severely on naive full redraws, and embedded games must stay responsive without blocking hardware timers or leaking heap memory.',
     architecture: [
-      'Dedicated FreeRTOS game task (8192-byte stack) ticking every 40 ms with non-blocking gptimer-backed audio synthesis (sing / fixSound frame decay).',
-      'Conveyor belt loop modeled as a custom doubly linked list holding wrapping part positions (0 to BELT_LEN - 1), guaranteeing collision-free advance and clean memory teardown between rounds.',
-      'Dirty-tile partial LCD rendering that erases only moved sprites and updated HUD segments instead of clearing the whole display.',
-      'Edge-detected button controls for pick/deliver/swap, drop or limited order-skip (3 per round), pause toggle, and an in-game store (2× cash multiplier boost and targeted part ordering).',
-      'Escalating game feel: 3 speed levels, random "meltdown" events that temporarily halve step intervals, randomized box relocation on delivery, win screen (20 pts), and persistent session high score.',
+      'Dedicated FreeRTOS task (8192-byte stack) ticking every 40 ms with non-blocking gptimer speaker synthesis.',
+      'Custom doubly linked list managing the wrapping conveyor belt loop with zero collisions and full round teardown cleanup.',
+      'Dirty-tile partial LCD rendering that redraws only moved sprites and updated HUD text.',
+      'Edge-detected nav switch and pushbutton controls, 3 speed levels, meltdown 2× speed events, order skips, and a 2× cash multiplier shop.',
     ],
     outcomes: [
-      'Eliminated full-screen LCD flicker on slow serial redraws through targeted tile invalidation.',
-      'Shipped full hardware-in-the-loop game loop integrating nav switch, 4 pushbuttons, RGB LED driver, speaker, and uLCD graphics.',
+      'Eliminated full-screen LCD flicker while integrating nav switch, 4 pushbuttons, LEDs, speaker, and display.',
     ],
     demoType: 'conveyor',
   },
   {
     id: 'waddleworks',
-    refDes: 'U3',
+    refDes: '03',
     title: 'WaddleWorks Graph Engine',
-    subtitle: 'Mutable graph library, classic algorithms & city-planning optimizer',
+    subtitle: 'Mutable graph library, 5 classic algorithms & multi-objective city router.',
     context: 'CS 1332 · Coursework',
     date: 'Fall 2026',
-    tracks: ['algorithms'],
-    featured: true,
+    tracks: ['systems'],
     privateCoursework: true,
     metrics: [
-      { label: 'Core Algorithms', value: '5' },
+      { label: 'Algorithms', value: '5' },
       { label: 'Road/Wire Add', value: 'O(1)' },
       { label: 'Route Solver', value: 'O(|R| log |R|)' },
-      { label: 'Grid Savings', value: 'MST Optimal' },
+      { label: 'Grid Cost', value: 'MST Optimal' },
     ],
     stack: ['Java', 'Graphs', 'Union-Find', 'Priority Queue', 'JUnit'],
-    diagramLabel: 'GRAPH / MST TOPOLOGY',
+    diagramLabel: 'GRAPH / MST',
     overview:
-      'A three-part data structures and algorithms system modeling a city’s road network and electrical grid: mutable adjacency-list graphs, five classic graph algorithms, and constrained city-planning queries.',
+      'Three-part data structures & algorithms project modeling a city’s road network and electrical grid with strict worst-case complexity bounds.',
     problem:
-      'Real urban infrastructure queries rarely boil down to a single unweighted traversal — emergency responders need minimum hops, freight drivers want to minimize avoided intersection types before travel time, and utilities need minimum-cost spanning grids.',
+      'Real routing balances competing priorities — emergency hops, avoiding restricted intersections before travel time, and pruning redundant electrical wiring.',
     architecture: [
-      'Part 1 — Mutable SWU (Simple, Weighted, Undirected) adjacency-list graph with strict edge-case validation and an enhanced Disjoint Set (path compression + union by rank) supporting O(1) root-set tracking.',
-      'Part 2 — Implemented BFS, recursive DFS, Dijkstra’s shortest path, Prim’s MST, and Kruskal’s MST with deterministic tie-breaking and disconnected-graph handling.',
-      'Part 3 — WaddleWorks application layer coupling Road and Grid graphs: O(1) neighborhood-count tracking, O(|R|+|I|) degree-range filtering, and minimum-hop EMT routing (getMinBetween).',
-      'Multi-objective freight router (calculateRoute) prioritizing fewest avoided intersection types (e.g., tunnels/roundabouts) with travel duration as tiebreaker in O(|R| log |R|).',
-      'Utility planners: most-central power-station candidate selector in O(k |W| log |W|) and Kruskal-backed wire consolidation (consolidateGrid) returning the exact fraction of excess wiring removed.',
+      'Mutable weighted undirected adjacency-list graph plus Union-Find (path compression + union by rank) with O(1) root-set tracking.',
+      'Implemented BFS, recursive DFS, Dijkstra’s shortest path, Prim’s MST, and Kruskal’s MST.',
+      'Multi-objective freight router (calculateRoute) minimizing avoided intersection types before breaking ties by duration in O(|R| log |R|).',
+      'Optimal power-station selector (O(k |W| log |W|)) and Kruskal grid consolidation returning exact fraction of wire saved.',
     ],
     outcomes: [
-      'Verified edge cases across mutable graph, disjoint set, algorithm, and WaddleWorks JUnit test suites.',
-      'Strict adherence to worst-case asymptotic bounds across every public API method.',
+      'Passed edge-case JUnit suites while meeting asymptotic runtime targets across every API method.',
     ],
     demoType: 'graph',
   },
   {
     id: 'eventide-ai',
-    refDes: 'U4',
+    refDes: '04',
     title: 'Eventide AI',
-    subtitle: 'Multimodal event-ingestion pipeline turning flyers & videos into calendar events',
+    subtitle: 'Multimodal pipeline turning flyers, screenshots & videos into calendar invites.',
     context: 'Personal Project',
     date: 'Nov 2025',
     tracks: ['ai'],
-    featured: true,
     metrics: [
-      { label: 'Input Modes', value: '4+' },
+      { label: 'Input Types', value: '4+' },
       { label: 'APIs Chained', value: '4' },
-      { label: 'Schema', value: 'Structured JSON' },
+      { label: 'Output', value: 'Calendar Event' },
       { label: 'Status', value: 'Shipped' },
     ],
-    stack: ['TypeScript', 'JavaScript', 'Gemini Vision', 'Google Calendar API', 'Maps API'],
-    diagramLabel: 'MULTIMODAL INGEST FLOW',
+    stack: ['TypeScript', 'Gemini Vision', 'Google Calendar API', 'Maps API'],
+    diagramLabel: 'MULTIMODAL AI',
     overview:
-      'A multimodal AI tool that eliminates manual calendar entry by extracting structured event metadata from flyers, social media screenshots, short videos, webpages, and free-form text.',
+      'Eliminates manual calendar entry by extracting structured event details from flyers, social media, short videos, webpages, and raw text.',
     problem:
-      'Campus events, club flyers, and Instagram posts bury dates, locations, and time zones inside noisy images or video frames — turning a 2-second discovery into tedious copy-pasting.',
+      'Campus events bury dates, venues, and time zones inside noisy images and clips.',
     architecture: [
-      'Multimodal ingestion pipeline powered by Gemini AI and Gemini Vision to parse raw media into validated event payloads.',
-      'Enrichment stage chaining Google Maps and Google Time Zone APIs to resolve venue coordinates, canonical addresses, and accurate UTC offsets.',
-      'One-click scheduling directly into Google Calendar via OAuth-backed API integration with documented end-to-end architecture diagrams.',
+      'Gemini AI / Vision parses unstructured media into validated JSON event schemas.',
+      'Google Maps and Time Zone APIs enrich venue coordinates and UTC offsets automatically.',
+      'Google Calendar API writes clean, ready-to-share invites in one click.',
     ],
     outcomes: [
-      'Automated end-to-end extraction from unstructured flyers, videos, and links into ready-to-save calendar invites.',
-      'Clean modular pipeline separating vision parsing, geo/timezone enrichment, and calendar sync.',
+      'Automated end-to-end event creation across 4+ unstructured input formats.',
     ],
   },
   {
     id: 'discoberry',
-    refDes: 'U5',
+    refDes: '05',
     title: 'The DiscoBerry',
-    subtitle: 'Programmable Raspberry Pi GPIO LED lighting controller',
+    subtitle: 'Programmable Raspberry Pi GPIO LED controller with 5+ lighting modes.',
     context: 'Hardware Build',
     date: 'Nov 2025',
-    tracks: ['hardware'],
-    featured: false,
+    tracks: ['systems'],
     metrics: [
-      { label: 'Lighting Modes', value: '5+' },
-      { label: 'Platform', value: 'Raspberry Pi' },
-      { label: 'Interface', value: 'GPIO + Breadboard' },
-      { label: 'Language', value: 'Python' },
+      { label: 'Modes', value: '5+' },
+      { label: 'Hardware', value: 'Raspberry Pi' },
+      { label: 'Control', value: 'Python + GPIO' },
+      { label: 'Build', value: 'Breadboard' },
     ],
     stack: ['Raspberry Pi', 'Python', 'GPIO', 'LEDs', 'Breadboard'],
-    diagramLabel: 'GPIO SIGNAL SCHEMATIC',
+    diagramLabel: 'GPIO BUILD',
     overview:
-      'An interactive hardware lighting controller built on a Raspberry Pi breadboard rig using discrete LEDs, current-limiting resistors, and Python GPIO control software.',
+      'Hands-on hardware build pairing discrete breadboard LED circuits with a Python GPIO state machine.',
     problem:
-      'Built as a hands-on bridge from pure software into physical electronics — wiring safe circuits, debugging timing glitches, and creating responsive lighting states.',
+      'Bridged pure software into physical electronics: safe resistor sizing, pin mapping, and real-time timing control.',
     architecture: [
-      'Breadboarded LED array with calculated resistor values mapped across dedicated Raspberry Pi GPIO pins.',
-      'Python state machine orchestrating 5+ customizable real-time lighting modes and smooth transition timing.',
+      'Current-limited LED array wired across Raspberry Pi GPIO pins.',
+      'Modular Python controller driving 5+ real-time lighting patterns and smooth transitions.',
     ],
     outcomes: [
-      'Reliable multi-mode hardware lighting transitions with clean physical wiring and GPIO debugging.',
+      'Reliable multi-mode hardware lighting transitions and GPIO debugging experience.',
     ],
   },
   {
     id: 'enterprise-network',
-    refDes: 'U6',
+    refDes: '06',
     title: 'Enterprise Network Architecture',
-    subtitle: 'Multi-segment corporate network with VLAN isolation & firewall policies',
+    subtitle: 'Segmented corporate topology with VLANs, static routing, ACLs & firewalls.',
     context: 'Security & Networking',
     date: 'Jan 2024',
     tracks: ['security'],
-    featured: false,
     metrics: [
-      { label: 'Segmentation', value: 'Multi-VLAN' },
-      { label: 'Controls', value: 'Firewall + ACLs' },
+      { label: 'Isolation', value: 'Multi-VLAN' },
+      { label: 'Controls', value: 'Firewall + ACL' },
       { label: 'Routing', value: 'DHCP + Static' },
-      { label: 'Analysis', value: 'Wireshark' },
+      { label: 'Inspection', value: 'Wireshark' },
     ],
-    stack: ['Cisco Packet Tracer', 'Wireshark', 'VLANs', 'Linux / Windows VMs', 'Firewalls'],
-    diagramLabel: 'CORPORATE TOPOLOGY',
+    stack: ['Cisco Packet Tracer', 'Wireshark', 'VLANs', 'Linux VMs'],
+    diagramLabel: 'NETWORK SEC',
     overview:
-      'A simulated enterprise IT security environment combining Linux/Windows virtual machines, routers, switches, wireless access points, and dedicated servers.',
+      'Simulated corporate IT environment modeling strict network segmentation across Linux/Windows VMs, routers, switches, WAPs, and servers.',
     problem:
-      'Flat networks turn a single compromised workstation into an organization-wide breach. This lab modeled strict segmentation and controlled inter-VLAN communication.',
+      'Flat networks let a single compromised device move laterally across an entire org.',
     architecture: [
-      'Segmented VLAN topology isolating corporate, guest, and server subnets behind configured router/switch ACLs.',
-      'DHCP pools, static routing tables, and firewall policies enabling least-privilege end-to-end traffic.',
-      'Packet-level inspection with Wireshark to verify isolation rules and troubleshoot routing paths.',
+      'Multi-VLAN subnetting separating corporate, guest, and server traffic behind ACLs and firewall policies.',
+      'Packet-level verification with Wireshark to validate least-privilege reachability.',
     ],
     outcomes: [
-      'Verified strict subnet isolation while preserving authorized cross-segment services.',
+      'Enforced subnet isolation while maintaining authorized cross-segment services.',
     ],
   },
 ];
 
-export const LEADERSHIP: LeadershipItem[] = [
+export const HOBBIES: HobbyItem[] = [
   {
-    id: 'first-gen-guide',
-    org: '1st Generation Guide',
-    role: 'Co-Founder',
-    dates: 'Aug 2024 — Present',
-    highlight: '15+ students mentored',
-    bullets: [
-      'Recognized limited access to personalized college counseling for first-generation, international, and low-income students; launched an initiative providing equitable mentorship, essay feedback, and application strategy.',
-      'Advised 15+ students end-to-end on admissions positioning, supporting acceptances to top-tier public, private, and Ivy League universities.',
-    ],
-    tags: ['Co-Founder', 'Mentorship', 'Social Impact'],
+    id: 'running',
+    title: 'Running',
+    tag: 'FITNESS',
+    note: 'Morning miles and Midtown loops — my favorite reset between lab sessions and exams.',
   },
   {
-    id: 'gt-sga',
-    org: 'Georgia Tech Student Government Association',
-    role: 'Member · SGA Accelerator',
-    dates: 'Sep 2025 — Present',
-    highlight: '1 of 25 selected · 500+ attendees',
-    bullets: [
-      'Selected as 1 of 25 students to join an SGA accelerator, supporting 3+ fundraisers and campus-wide programming serving 500+ Georgia Tech students.',
-      'Formulated logistics across food, marketing, games, and wellness activities for Spring Final Stand with 500+ student attendees.',
-    ],
-    tags: ['Campus Leadership', 'Event Strategy', 'Fundraising'],
+    id: 'traveling',
+    title: 'Traveling',
+    tag: 'EXPLORING',
+    note: 'Always down for a bridge hike, a new city, or a spontaneous weekend trip with friends.',
+  },
+  {
+    id: 'music',
+    title: 'Music, Concerts & Raves',
+    tag: 'LIVE AUDIO',
+    note: 'From stadium shows to late-night rave sets — big on playlists, bass, and live energy.',
+  },
+  {
+    id: 'sga',
+    title: 'Student Government',
+    tag: 'CAMPUS',
+    note: 'Active in GT SGA building fundraisers, policy initiatives, and 500+ student campus events.',
   },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
-  {
-    name: 'CCST Cybersecurity',
-    issuer: 'Cisco',
-    category: 'Security',
-  },
-  {
-    name: 'CCST Networking',
-    issuer: 'Cisco',
-    category: 'Networking',
-  },
-  {
-    name: 'Cyber Security Consulting Certificate',
-    issuer: 'PwC',
-    category: 'Security',
-  },
-  {
-    name: 'Risk Analyst Certificate',
-    issuer: 'Goldman Sachs',
-    category: 'Finance & Risk',
-  },
-  {
-    name: 'Prompt Engineering Certificate',
-    issuer: 'Vista Equity Partners',
-    category: 'AI',
-  },
+  { name: 'CCST Cybersecurity', issuer: 'Cisco' },
+  { name: 'CCST Networking', issuer: 'Cisco' },
+  { name: 'Cyber Security Consulting', issuer: 'PwC' },
+  { name: 'Risk Analyst', issuer: 'Goldman Sachs' },
+  { name: 'Prompt Engineering', issuer: 'Vista Equity Partners' },
 ];
 
 export const SKILLS_GROUPS = [
   {
     label: 'Languages',
-    items: [
-      'C',
-      'Python',
-      'Java',
-      'TypeScript',
-      'JavaScript',
-      'SQL',
-      'Verilog',
-      'RISC-V Assembly',
-      'HTML/CSS',
-      'Bash',
-      'PowerShell',
-    ],
+    items: ['C', 'Python', 'Java', 'TypeScript', 'JavaScript', 'SQL', 'Verilog', 'RISC-V Assembly', 'Bash'],
   },
   {
-    label: 'Hardware & Security',
-    items: [
-      'ESP32 / ESP-IDF',
-      'FreeRTOS',
-      'Quartus / FPGA',
-      'Raspberry Pi GPIO',
-      'libFuzzer',
-      'Wireshark',
-      'Cisco Packet Tracer',
-      'Linux',
-      'VLANs & ACLs',
-    ],
+    label: 'Systems & Security',
+    items: ['ESP32 / FreeRTOS', 'Quartus / FPGA', 'libFuzzer', 'Wireshark', 'Cisco Packet Tracer', 'Linux', 'VLANs'],
   },
   {
-    label: 'Software, Data & AI',
-    items: [
-      'Fastify',
-      'PostgreSQL',
-      'SQLite',
-      'Pandas',
-      'Streamlit',
-      'BeautifulSoup',
-      'Gemini API / Vision',
-      'Twilio',
-      'Google Cloud APIs',
-      'UML & Git',
-    ],
-  },
-  {
-    label: 'Strategy & Policy',
-    items: [
-      'AI Governance',
-      'Risk Assessment',
-      'Economic Benchmarking',
-      'Policy Briefs',
-      'Executive Presentations',
-    ],
-  },
-];
-
-export const INTERESTS: InterestCard[] = [
-  {
-    id: 'running',
-    label: 'Running',
-    index: '01',
-    description: 'Best way to reset between lab sessions — clearing my head on Midtown loops and chasing better splits.',
-    detail: 'Morning miles · Atlanta',
-  },
-  {
-    id: 'policy',
-    label: 'Government & Politics',
-    index: '02',
-    description: 'Obsessed with how laws, incentives, and emerging tech collide — from Maryland state AI bills to campus governance.',
-    detail: 'AI regulation · Civic tech',
-  },
-  {
-    id: 'music',
-    label: 'Music',
-    index: '03',
-    description: 'Always curating playlists for late-night debugging, long runs, and road trips.',
-    detail: 'Playlists · Live shows',
-  },
-  {
-    id: 'travel',
-    label: 'Traveling',
-    index: '04',
-    description: 'Collecting cities, local coffee spots, and new perspectives whenever a break opens up.',
-    detail: 'Exploring · Photography',
+    label: 'Data, AI & Web',
+    items: ['Fastify', 'PostgreSQL', 'SQLite', 'Pandas', 'Streamlit', 'BeautifulSoup', 'Gemini API', 'Twilio', 'Git'],
   },
 ];
 
@@ -597,48 +446,38 @@ export const RESUME_TRACKS: Record<
     summary: string;
     experienceOrder: string[];
     projectOrder: string[];
-    includeLeadership: boolean;
-    skillHighlight: string;
   }
 > = {
   master: {
-    label: 'Master (1-Page)',
-    subtitle: 'Balanced across Hardware, Security, Software & Leadership',
+    label: 'Master',
+    subtitle: 'Balanced 1-page overview across engineering, security & leadership',
     summary:
-      'Computer Engineering @ Georgia Tech (3.8 GPA, Incoming @ IBM) building across RISC-V hardware security, fuzzing, full-stack AI systems, and tech policy.',
+      'Computer Engineering @ Georgia Tech (3.8 GPA, Incoming @ IBM) building across cybersecurity, embedded hardware/software systems, data analysis, and tech consulting.',
     experienceOrder: ['ibm', 'md-chamber', 'secure-hw-lab', 'sys-sec-lab', 'sen-hester'],
     projectOrder: ['care-circle', 'duckie-joes-factory', 'waddleworks'],
-    includeLeadership: true,
-    skillHighlight: 'All Core Stacks',
   },
   compe: {
-    label: 'CompE & Hardware',
-    subtitle: 'Tailored for RTL, FPGA, Firmware & Embedded SWE',
+    label: 'Hardware & SWE',
+    subtitle: 'Tailored for Tesla, Google, embedded firmware & systems roles',
     summary:
-      'Hardware/software engineer focused on Verilog RTL, RISC-V security verification, FreeRTOS/ESP32 embedded C, and algorithmic systems.',
+      'Systems engineer focused on Verilog RTL, RISC-V security verification, C/FreeRTOS embedded firmware (ESP32), and graph algorithms.',
     experienceOrder: ['ibm', 'secure-hw-lab', 'sys-sec-lab', 'md-chamber'],
     projectOrder: ['duckie-joes-factory', 'waddleworks', 'discoberry'],
-    includeLeadership: true,
-    skillHighlight: 'Verilog · C · FreeRTOS · Quartus',
   },
   cyber: {
     label: 'Cybersecurity',
-    subtitle: 'Tailored for AppSec, Vulnerability Research & Security Eng',
+    subtitle: 'Tailored for Cisco, AppSec & vulnerability research roles',
     summary:
-      'Cybersecurity-focused researcher experienced in libFuzzer harness authoring, hardware security datapaths, fraud detection engines, and VLAN/firewall isolation.',
+      'Security researcher experienced in libFuzzer harness authoring, hardware security datapaths, fraud engines, and segmented VLAN/firewall networks.',
     experienceOrder: ['ibm', 'sys-sec-lab', 'secure-hw-lab', 'sen-hester', 'md-chamber'],
     projectOrder: ['care-circle', 'enterprise-network', 'duckie-joes-factory'],
-    includeLeadership: true,
-    skillHighlight: 'libFuzzer · OSS-CRS · CCST · Wireshark',
   },
   consulting: {
     label: 'Tech Consulting',
-    subtitle: 'Tailored for Tech Strategy, Data Analytics & AI Advisory',
+    subtitle: 'Tailored for McKinsey, tech strategy & data analytics roles',
     summary:
-      'Technically fluent consultant blending software delivery, 150+ metric economic benchmarking, AI governance policy (HB0184/HB0145), and campus leadership.',
+      'Technically fluent consultant blending full-stack delivery, 150+ metric economic benchmarking, AI governance policy (HB0184/HB0145), and SGA/1st Gen leadership.',
     experienceOrder: ['ibm', 'md-chamber', 'sen-hester', 'sys-sec-lab'],
     projectOrder: ['eventide-ai', 'care-circle', 'waddleworks'],
-    includeLeadership: true,
-    skillHighlight: 'AI Strategy · SQL/Pandas · Policy · Leadership',
   },
 };
