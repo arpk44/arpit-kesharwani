@@ -56,8 +56,8 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     objectPosition: 'center 32%',
   },
   {
-    id: 'rave-night',
-    src: 'photos/rave-night.jpg',
+    id: 'after-hours',
+    src: 'photos/after-hours.jpg',
     caption: 'After hours',
     subcaption: 'With the crew',
     aspect: 'landscape',
