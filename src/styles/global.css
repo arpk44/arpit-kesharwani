@@ -297,8 +297,8 @@ a {
 
 .polaroid-strip {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
   align-items: center;
 }
 
@@ -1876,6 +1876,124 @@ html[data-theme='dark'] .cert-goldman { filter: brightness(1.28) saturate(1.08);
 .snapshots-wrap {
   padding-top: 26px;
 }
+
+/* Clean minimalist Skills index below Experience */
+.skills-index {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.skills-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-cat {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.skills-val {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* Realistic Network Device Icons */
+.net-icon-bg {
+  fill: var(--bg-card);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.net-icon-bg.is-router {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.net-icon-stroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.net-icon-stroke-rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+
+/* Quackify interactive player */
+.quack-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quack-input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+}
+
+.quack-input:focus {
+  border-color: var(--accent);
+}
+
+.quack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quack-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+}
+
+.quack-node.is-curr {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quack-idx {
+  font-size: 9.5px;
+  color: var(--accent);
+  min-width: 34px;
+}
+
+.quack-song {
+  flex: 1;
+  font-weight: 500;
+}
+
+.quack-del {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.quack-del:hover {
+  color: var(--warn);
+}
 .g-weight-bg { fill: var(--bg-card); stroke: var(--line-strong); }
 .g-weight { fill: var(--ink-2); font-size: 9px; }
 .g-node { fill: var(--bg-card); stroke: var(--line-strong); stroke-width: 1.8; }
@@ -2038,6 +2156,10 @@ html[data-theme='dark'] .cert-goldman { filter: brightness(1.28) saturate(1.08);
   .certs-grid,
   .drawer-metrics {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .skills-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   .ulcd-layout,
   .eventide-flow {

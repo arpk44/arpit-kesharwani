@@ -25,7 +25,7 @@ export interface ProjectItem {
   problem: string;
   architecture: string[];
   outcomes: string[];
-  demoType?: 'fraud' | 'conveyor' | 'eventide' | 'discoberry' | 'network';
+  demoType?: 'fraud' | 'conveyor' | 'eventide' | 'discoberry' | 'network' | 'quackify';
   diagramLabel: string;
   devpostUrl?: string;
   youtubeId?: string;
@@ -44,7 +44,7 @@ export const PROFILE = {
   timezone: 'America/New_York',
   school: 'Georgia Tech',
   gradDate: 'May 2028',
-  italicTagline: 'security, hardware & everything in between.',
+  italicTagline: 'security, hardware, and everything in between.',
   shortBio: "Computer Engineering @ Georgia Tech '28 · Incoming Spring 2026 Co-Op @ IBM",
   resumePdfPath: 'resume/Arpit_Kesharwani_Resume.pdf',
   contact: {
@@ -121,6 +121,21 @@ export const PROFILE = {
     { city: 'Agra', tag: 'AGR · IN' },
   ],
 };
+
+export const SKILLS_INDEX = [
+  {
+    label: 'Languages',
+    items: 'C · Python · Java · TypeScript · JavaScript · SQL · Verilog · RISC-V Assembly · Bash',
+  },
+  {
+    label: 'Systems & Security',
+    items: 'ESP32 / FreeRTOS · Quartus / FPGA · libFuzzer · Wireshark · Cisco Packet Tracer · VLANs / DHCP / DNS · Linux',
+  },
+  {
+    label: 'Data, AI & Web',
+    items: 'Pandas · Streamlit · SQLite · PostgreSQL · Fastify · BeautifulSoup · Gemini API · Git',
+  },
+];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
@@ -230,7 +245,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Undergraduate Consulting Club @ GT',
     role: 'Member · UCC',
     location: 'Atlanta, GA',
-    dates: '2025 – Present',
+    dates: 'Sep 2026 – Present',
     kind: 'leadership',
     impact:
       'Applying structured problem-solving, market sizing, and tech strategy frameworks across client-style case competitions.',
@@ -242,39 +257,6 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'care-circle',
-    title: 'Care Circle',
-    subtitle: '4-layer fraud-detection payments microservice for an older-adult voice assistant.',
-    context: 'HackGT 13',
-    date: 'Sep 2026',
-    tracks: ['security', 'ai'],
-    metrics: [
-      { label: 'Scam Recall', value: '12 / 12' },
-      { label: 'False Positives', value: '1 / 12' },
-      { label: 'Eval Set', value: '24 scenarios' },
-      { label: 'Layers', value: '4' },
-    ],
-    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Twilio'],
-    diagramLabel: 'Fraud Engine',
-    overview:
-      'Payments and fraud-protection backend built at HackGT 13 for a voice assistant protecting older adults from social-engineering scams.',
-    problem:
-      'Single-threshold blockers either miss subtle scams or wrongly freeze everyday purchases.',
-    architecture: [
-      'TypeScript + Fastify microservice backed by PostgreSQL.',
-      'Layer 1 — Deterministic hard rules blocking high-risk destinations and velocity spikes.',
-      'Layer 2 — Scam-pattern classification detecting urgency, coercion, and impersonation cues.',
-      'Layer 3 — Personal spending baseline flagging outlier amounts.',
-      'Layer 4 — Family relationship signals checking trusted contacts; high-risk payments escalate via Twilio.',
-    ],
-    outcomes: [
-      'Caught 12/12 scams on a 24-scenario evaluation set with 1 false positive.',
-    ],
-    demoType: 'fraud',
-    devpostUrl: 'https://devpost.com/software/care-circle-tfi25z',
-    youtubeId: 'jsvcUZCWnrY',
-  },
   {
     id: 'duckie-joes-factory',
     title: "Duckie Joe's Factory",
@@ -308,6 +290,64 @@ export const PROJECTS: ProjectItem[] = [
     youtubeIsShort: true,
   },
   {
+    id: 'quackify',
+    title: 'Quackify',
+    subtitle: 'Music player engine built on an EndlessLinkedList & circular ArrayDeque undo/redo.',
+    context: 'Systems & Audio',
+    date: 'Fall 2026',
+    tracks: ['systems'],
+    metrics: [
+      { label: 'Playback Ops', value: 'O(1)' },
+      { label: 'Reverse Space', value: 'O(1)' },
+      { label: 'History', value: 'Undo / Redo' },
+      { label: 'Structures', value: 'EndlessLL + Deque' },
+    ],
+    stack: ['Java', 'EndlessLinkedList', 'ArrayDeque', 'JUnit'],
+    diagramLabel: 'Queue Engine',
+    overview:
+      'Built a deterministic music player backend powered by two custom linear data structures from scratch — an endlessly wrapping LinkedList for seamless playlist looping and a circular ArrayDeque for multi-step undo/redo history and palindrome detection.',
+    problem:
+      'Music queues need O(1) playback transitions, order-preserving undo/redo after adds or mid-list removals, and in-place playlist reversal without auxiliary arrays.',
+    architecture: [
+      'EndlessLinkedList with wrap-around iterator enabling O(1) play, stop, nextSong, and top-of-queue addSong.',
+      'In-place O(n)-time, O(1)-space playlist reversal plus ArrayDeque-backed palindrome verification.',
+      'Circular ArrayDeque tracking structural add, remove-at-index, and reverse operations for multi-step undo/redo.',
+    ],
+    outcomes: [
+      'Delivered responsive queue mutations and reversible playback verified by comprehensive JUnit edge-case tests.',
+    ],
+    demoType: 'quackify',
+  },
+  {
+    id: 'enterprise-network',
+    title: 'Enterprise Network Lab',
+    subtitle: '2 switches, 1 router, 1 WAP, 2 PCs & 1 printer wired with DHCP, DNS, VLANs & ACLs.',
+    context: 'Security & Networking',
+    date: 'Jan 2024',
+    tracks: ['security'],
+    metrics: [
+      { label: 'Topology', value: '1 Router · 2 Switches' },
+      { label: 'Endpoints', value: '2 PCs · Printer · WAP' },
+      { label: 'Services', value: 'DHCP · DNS · VLANs' },
+      { label: 'Analysis', value: 'Wireshark + ACLs' },
+    ],
+    stack: ['Cisco Packet Tracer', 'Wireshark', 'DHCP', 'DNS', 'VLANs'],
+    diagramLabel: 'Network Sec',
+    overview:
+      'Designed and configured a multi-segment enterprise network connecting 2 switches, 1 router, 1 wireless access point (WAP), 2 workstations, and 1 shared printer — enabling reliable cross-device communication backed by DHCP, DNS, VLANs, and firewall ACLs.',
+    problem:
+      'Getting wired PCs, wireless clients, and shared printers to resolve names and communicate across separate network segments requires accurate trunking, DHCP pools, DNS resolution, and least-privilege routing.',
+    architecture: [
+      'Wired 2 managed switches and 1 WAP into a central router using router-on-a-stick subinterfaces and VLAN trunking.',
+      'Configured DHCP address pools, local DNS hostname resolution, and static printer reservations so PCs and wireless devices communicate seamlessly.',
+      'Enforced firewall ACLs to isolate untrusted cross-segment traffic, verified end-to-end with Wireshark captures.',
+    ],
+    outcomes: [
+      'Achieved reliable multi-device communication across wired and wireless endpoints while enforcing strict subnet segmentation.',
+    ],
+    demoType: 'network',
+  },
+  {
     id: 'eventide-ai',
     title: 'Eventide AI',
     subtitle: 'Multimodal pipeline turning flyers, screenshots & videos into calendar invites.',
@@ -339,62 +379,6 @@ export const PROJECTS: ProjectItem[] = [
     youtubeId: '3Ega8s71x74',
   },
   {
-    id: 'daledb',
-    title: 'DaleDB',
-    subtitle: 'In-memory time-series database built with custom AVL trees, hash maps & LRU eviction.',
-    context: 'Systems & Data Structures',
-    date: 'Fall 2026',
-    tracks: ['systems'],
-    metrics: [
-      { label: 'Point Query', value: 'O(log r)' },
-      { label: 'Range Scan', value: 'O(r)' },
-      { label: 'Indexes', value: 'AVL + HashMap' },
-      { label: 'Eviction', value: 'LRU k-Ponds' },
-    ],
-    stack: ['Java', 'AVL Tree', 'HashMap', 'JUnit'],
-    diagramLabel: 'Database Engine',
-    overview:
-      'Engineered an indexed time-series record store from scratch using self-balancing AVL trees and a custom linear-probing HashMap — supporting fast point lookups, timestamp range queries, LRU eviction, and event-stream analytics.',
-    problem:
-      'Time-ordered telemetry requires both fast key-timestamp inserts and sorted range scans without relying on built-in map libraries.',
-    architecture: [
-      'Custom HashMap mapping partition IDs to self-balancing AVL trees for O(log r) inserts, deletes, and point lookups.',
-      'In-order bounded traversal supporting O(r) inclusive timestamp range queries in O(log r) auxiliary space.',
-      'Sweep-line peak concurrent occupancy tracker, frequency analytics, report merging, and LRU eviction.',
-    ],
-    outcomes: [
-      'Met strict worst-case runtime and space bounds across every database operation with full JUnit test coverage.',
-    ],
-  },
-  {
-    id: 'quackify',
-    title: 'Quackify',
-    subtitle: 'Reversible circular-list music queue engine with O(1) playback & ArrayDeque undo/redo.',
-    context: 'Systems & Audio',
-    date: 'Fall 2026',
-    tracks: ['systems'],
-    metrics: [
-      { label: 'Playback Ops', value: 'O(1)' },
-      { label: 'Reverse Space', value: 'O(1)' },
-      { label: 'History', value: 'Undo / Redo' },
-      { label: 'Backing', value: 'Circular DLL' },
-    ],
-    stack: ['Java', 'Linked List', 'ArrayDeque', 'JUnit'],
-    diagramLabel: 'Queue Engine',
-    overview:
-      'Built a deterministic playlist and playback engine backed by a custom reversible circular doubly-linked list and a circular ArrayDeque for full structural undo/redo.',
-    problem:
-      'Music queues need instant next/play transitions, order-preserving undo/redo after edits, and zero-allocation playlist reversal.',
-    architecture: [
-      'Custom EndlessLinkedList powering O(1) play, stop, nextSong, and top-of-queue insertion.',
-      'O(1) auxiliary-space playlist reversal plus ArrayDeque-backed structural undo/redo and palindrome checks.',
-      'Seeded random jump mode preserving sequential playback order after jumping.',
-    ],
-    outcomes: [
-      'Delivered responsive queue mutations and reversible playback verified by comprehensive JUnit edge-case tests.',
-    ],
-  },
-  {
     id: 'discoberry',
     title: 'The DiscoBerry',
     subtitle: 'Raspberry Pi 4 GPIO lighting controller with single-color, disco, ambient & breath modes.',
@@ -424,33 +408,34 @@ export const PROJECTS: ProjectItem[] = [
     demoType: 'discoberry',
   },
   {
-    id: 'enterprise-network',
-    title: 'Enterprise Network Lab',
-    subtitle: '2 switches, 1 router, 1 WAP, 2 PCs & 1 printer wired with VLANs, DHCP & firewall ACLs.',
-    context: 'Security & Networking',
-    date: 'Jan 2024',
-    tracks: ['security'],
+    id: 'care-circle',
+    title: 'Care Circle',
+    subtitle: 'Hackathon voice-assistant payments & fraud-check prototype for older adults.',
+    context: 'HackGT 13',
+    date: 'Sep 2026',
+    tracks: ['security', 'ai'],
     metrics: [
-      { label: 'Infra', value: '1 Router · 2 Switches' },
-      { label: 'Endpoints', value: '2 PCs · Printer · WAP' },
-      { label: 'Security', value: 'VLANs + ACLs' },
-      { label: 'Analysis', value: 'Wireshark' },
+      { label: 'Scam Recall', value: '12 / 12' },
+      { label: 'False Positives', value: '1 / 12' },
+      { label: 'Eval Set', value: '24 scenarios' },
+      { label: 'Layers', value: '4' },
     ],
-    stack: ['Cisco Packet Tracer', 'Wireshark', 'VLANs', 'DHCP', 'ACLs'],
-    diagramLabel: 'Network Sec',
+    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Twilio'],
+    diagramLabel: 'Hackathon Prototype',
     overview:
-      'Designed and configured a multi-segment enterprise network connecting 2 switches, 1 router, 1 wireless access point (WAP), 2 workstations, and 1 shared printer — enabling reliable cross-device communication alongside strict VLAN isolation.',
+      'Rapid 36-hour HackGT 13 team prototype exploring a multi-layer payment risk check for an older-adult voice assistant.',
     problem:
-      'Getting wired PCs, wireless clients, and shared peripherals (like printers) to communicate across separate network segments requires accurate trunking, routing, and least-privilege firewall rules.',
+      'Single-threshold blockers either miss subtle scams or wrongly freeze everyday purchases.',
     architecture: [
-      'Wired 2 managed switches and 1 WAP into a central router using router-on-a-stick subinterfaces and static/DHCP addressing.',
-      'Configured VLANs, gateway routing, and printer IP reservations so both workstations and wireless devices reach the shared printer seamlessly.',
-      'Enforced firewall policies and ACLs to isolate unauthorized cross-segment traffic, verified end-to-end with Wireshark packet captures.',
+      'TypeScript + Fastify microservice backed by PostgreSQL.',
+      'Layered hard rules, scam-pattern checks, spending baselines, and family escalation via Twilio.',
     ],
     outcomes: [
-      'Achieved reliable multi-device communication across wired and wireless endpoints while enforcing strict subnet segmentation.',
+      'Caught 12/12 simulated scams on a 24-scenario evaluation set with 1 false positive.',
     ],
-    demoType: 'network',
+    demoType: 'fraud',
+    devpostUrl: 'https://devpost.com/software/care-circle-tfi25z',
+    youtubeId: 'jsvcUZCWnrY',
   },
 ];
 

@@ -6,6 +6,7 @@ import {
   EventideDemo,
   FraudEngineDemo,
   NetworkTopologyDemo,
+  QuackifyDemo,
 } from './InteractiveDemos';
 
 interface ProjectDrawerProps {
@@ -92,6 +93,7 @@ export function ProjectDrawer({
           {/* Interactive demo / sprites FIRST, before the demo video! */}
           {project.demoType === 'fraud' && <FraudEngineDemo />}
           {project.demoType === 'conveyor' && <ConveyorFactoryDemo />}
+          {project.demoType === 'quackify' && <QuackifyDemo />}
           {project.demoType === 'eventide' && <EventideDemo />}
           {project.demoType === 'discoberry' && <DiscoBerryDemo />}
           {project.demoType === 'network' && <NetworkTopologyDemo />}

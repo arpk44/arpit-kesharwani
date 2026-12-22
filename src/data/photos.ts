@@ -20,12 +20,21 @@ export const HERO_PHOTO: PhotoSlot = {
 
 export const PHOTO_SLOTS: PhotoSlot[] = [
   {
+    id: 'buzz',
+    src: 'photos/buzz.jpg',
+    caption: 'With Buzz',
+    subcaption: 'Georgia Tech',
+    aspect: 'portrait',
+    rotation: -2.1,
+    objectPosition: 'center 24%',
+  },
+  {
     id: 'travel-bridge',
     src: 'photos/travel-bridge.jpg',
     caption: 'On the move',
     subcaption: 'Travel & hikes',
     aspect: 'landscape',
-    rotation: -2.0,
+    rotation: 1.7,
     objectPosition: 'center 62%',
   },
   {
@@ -34,7 +43,7 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Live music',
     subcaption: 'Concerts & shows',
     aspect: 'portrait',
-    rotation: 1.8,
+    rotation: -1.6,
     objectPosition: 'center 42%',
   },
   {
@@ -43,16 +52,16 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Georgetown trip',
     subcaption: 'DC sunset',
     aspect: 'landscape',
-    rotation: -1.6,
+    rotation: 2.0,
     objectPosition: 'center 32%',
   },
   {
     id: 'rave-night',
     src: 'photos/rave-night.jpg',
-    caption: 'Late-night sets',
-    subcaption: 'Enjoying ATL',
+    caption: 'After hours',
+    subcaption: 'With the crew',
     aspect: 'landscape',
-    rotation: 2.1,
+    rotation: -1.8,
     objectPosition: 'center 28%',
   },
   {
@@ -61,7 +70,7 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Post-hike summit',
     subcaption: 'Sunset crew',
     aspect: 'landscape',
-    rotation: -1.5,
+    rotation: 1.5,
     objectPosition: 'center 38%',
   },
   {
@@ -70,7 +79,7 @@ export const PHOTO_SLOTS: PhotoSlot[] = [
     caption: 'Celebration mode',
     subcaption: 'For fun',
     aspect: 'portrait',
-    rotation: 1.7,
+    rotation: -1.4,
     objectPosition: 'center 30%',
   },
 ];

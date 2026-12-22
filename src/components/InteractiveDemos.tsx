@@ -1,5 +1,20 @@
 import { useEffect, useState } from 'react';
-import { ShieldAlert, ShieldCheck, Play, Pause, RotateCcw, Zap } from 'lucide-react';
+import {
+  ShieldAlert,
+  ShieldCheck,
+  Play,
+  Pause,
+  RotateCcw,
+  Zap,
+  SkipForward,
+  Plus,
+  Undo2,
+  Redo2,
+  Shuffle,
+  ArrowLeftRight,
+  Square,
+  Trash2,
+} from 'lucide-react';
 
 /* -------------------------------------------------------------------------- */
 /* Exact 11×11 pixel sprites recreated from Arpit's uLCD game design          */
@@ -338,14 +353,17 @@ export function ConveyorFactoryDemo() {
 
 type PingScenario = 'pc1-printer' | 'wap-pc2' | 'guest-corp';
 
-const NET_NODES: Record<string, { x: number; y: number; label: string; sub: string }> = {
-  R1: { x: 190, y: 26, label: 'Router R1', sub: '10.0.0.1' },
-  SW1: { x: 96, y: 80, label: 'Switch 1', sub: 'VLAN 10' },
-  SW2: { x: 284, y: 80, label: 'Switch 2', sub: 'VLAN 20' },
-  PC1: { x: 42, y: 138, label: 'PC-1', sub: '.10.12' },
-  PRT: { x: 146, y: 138, label: 'Printer', sub: '.10.50' },
-  PC2: { x: 234, y: 138, label: 'PC-2', sub: '.20.14' },
-  WAP: { x: 338, y: 138, label: 'WAP', sub: 'Wi-Fi' },
+const NET_NODES: Record<
+  string,
+  { x: number; y: number; label: string; sub: string; kind: 'router' | 'switch' | 'pc' | 'printer' | 'wap' }
+> = {
+  R1: { x: 190, y: 30, label: 'Router R1', sub: '10.0.0.1 · DHCP/DNS', kind: 'router' },
+  SW1: { x: 96, y: 88, label: 'Switch 1', sub: 'VLAN 10 (Corp)', kind: 'switch' },
+  SW2: { x: 284, y: 88, label: 'Switch 2', sub: 'VLAN 20 (Wi-Fi)', kind: 'switch' },
+  PC1: { x: 42, y: 152, label: 'PC-1', sub: '10.0.10.12', kind: 'pc' },
+  PRT: { x: 146, y: 152, label: 'Printer', sub: '10.0.10.50', kind: 'printer' },
+  PC2: { x: 234, y: 152, label: 'PC-2', sub: '10.0.20.14', kind: 'pc' },
+  WAP: { x: 338, y: 152, label: 'WAP', sub: 'Wireless AP', kind: 'wap' },
 };
 
 const NET_LINKS: [string, string][] = [
@@ -362,27 +380,73 @@ const PING_ROUTES: Record<
   { label: string; activeLinks: string[]; status: string; ok: boolean; detail: string }
 > = {
   'pc1-printer': {
-    label: 'PC-1 → Printer',
+    label: 'PC-1 → Printer (DNS)',
     activeLinks: ['SW1-PC1', 'SW1-PRT'],
     status: '2ms · ALLOWED',
     ok: true,
-    detail: 'Same-VLAN L2 switching through Switch 1 delivers print jobs directly in 2 ms.',
+    detail: 'DNS resolves printer.corp → 10.0.10.50; Switch 1 forwards L2 frames in 2 ms.',
   },
   'wap-pc2': {
     label: 'Wi-Fi → PC-1 (Routed)',
     activeLinks: ['SW2-WAP', 'R1-SW2', 'R1-SW1', 'SW1-PC1'],
     status: '6ms · INTER-VLAN OK',
     ok: true,
-    detail: 'Router R1 routes authorized traffic between VLAN 20 (WAP) and VLAN 10 (PC-1).',
+    detail: 'DHCP-leased wireless client routes via Router R1 between VLAN 20 and VLAN 10.',
   },
   'guest-corp': {
     label: 'Guest Wi-Fi → Printer',
     activeLinks: ['SW2-WAP', 'R1-SW2'],
     status: 'DROPPED · ACL DENY',
     ok: false,
-    detail: 'Router firewall ACL blocks untrusted guest Wi-Fi from reaching corporate VLAN 10.',
+    detail: 'Router R1 firewall ACL drops untrusted guest traffic before reaching VLAN 10.',
   },
 };
+
+function DeviceIcon({ kind, x, y }: { kind: string; x: number; y: number }) {
+  if (kind === 'router') {
+    return (
+      <g transform={`translate(${x}, ${y})`}>
+        <circle r="13" className="net-icon-bg is-router" />
+        <path
+          d="M-6 0h12M0 -6v12M-4 -4l-2 2 2 2M4 -4l2 2-2 2M-2 -4l2 -2 2 2M-2 4l2 2 2 -2"
+          className="net-icon-stroke"
+        />
+      </g>
+    );
+  }
+  if (kind === 'switch') {
+    return (
+      <g transform={`translate(${x}, ${y})`}>
+        <rect x="-15" y="-9" width="30" height="18" rx="3" className="net-icon-bg" />
+        <path d="M-9 -3h18M5 -6l4 3-4 3M9 3H-9M-5 0l-4 3 4 3" className="net-icon-stroke" />
+      </g>
+    );
+  }
+  if (kind === 'printer') {
+    return (
+      <g transform={`translate(${x}, ${y})`}>
+        <rect x="-12" y="-5" width="24" height="11" rx="2" className="net-icon-bg" />
+        <rect x="-7" y="-10" width="14" height="5" className="net-icon-stroke-rect" />
+        <rect x="-7" y="4" width="14" height="6" className="net-icon-stroke-rect" />
+      </g>
+    );
+  }
+  if (kind === 'wap') {
+    return (
+      <g transform={`translate(${x}, ${y})`}>
+        <rect x="-11" y="-4" width="22" height="10" rx="3" className="net-icon-bg" />
+        <path d="M-6 -7a8 8 0 0 1 12 0M-3 -4.5a4 4 0 0 1 6 0" className="net-icon-stroke" />
+      </g>
+    );
+  }
+  // PC monitor + stand
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      <rect x="-12" y="-10" width="24" height="15" rx="2" className="net-icon-bg" />
+      <path d="M-5 8h10M0 5v3" className="net-icon-stroke" />
+    </g>
+  );
+}
 
 export function NetworkTopologyDemo() {
   const [scenario, setScenario] = useState<PingScenario>('wap-pc2');
@@ -394,7 +458,7 @@ export function NetworkTopologyDemo() {
   return (
     <div className="demo-box">
       <div className="demo-header mono">
-        <span>INTERACTIVE · PACKET ROUTE SIMULATOR</span>
+        <span>INTERACTIVE · DHCP / DNS / VLAN TOPOLOGY</span>
         <span className={`demo-badge ${current.ok ? 'badge-ok' : 'badge-warn'}`}>
           {current.status}
         </span>
@@ -413,7 +477,7 @@ export function NetworkTopologyDemo() {
       </div>
 
       <div className="graph-svg-wrap">
-        <svg viewBox="0 0 380 172" className="graph-svg" role="img" aria-label="Enterprise network topology diagram">
+        <svg viewBox="0 0 380 194" className="graph-svg" role="img" aria-label="Enterprise network topology diagram">
           {NET_LINKS.map(([a, b]) => {
             const p1 = NET_NODES[a];
             const p2 = NET_NODES[b];
@@ -432,18 +496,11 @@ export function NetworkTopologyDemo() {
 
           {Object.entries(NET_NODES).map(([id, n]) => (
             <g key={id}>
-              <rect
-                x={n.x - 32}
-                y={n.y - 14}
-                width="64"
-                height="28"
-                rx="6"
-                className={`net-node ${id === 'R1' ? 'is-router' : ''}`}
-              />
-              <text x={n.x} y={n.y - 1} textAnchor="middle" className="net-title mono">
+              <DeviceIcon kind={n.kind} x={n.x} y={n.y} />
+              <text x={n.x} y={n.y + 22} textAnchor="middle" className="net-title mono">
                 {n.label}
               </text>
-              <text x={n.x} y={n.y + 9} textAnchor="middle" className="net-sub mono">
+              <text x={n.x} y={n.y + 31} textAnchor="middle" className="net-sub mono">
                 {n.sub}
               </text>
             </g>
@@ -619,6 +676,171 @@ export function DiscoBerryDemo() {
           })}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Quackify — Interactive EndlessLinkedList + ArrayDeque Music Queue       */
+/* -------------------------------------------------------------------------- */
+
+const EXTRA_SONGS = ['Sofia', 'Bags', 'Amoeba', 'Alewife', 'Juna', 'Sinking'];
+
+export function QuackifyDemo() {
+  const [playlist, setPlaylist] = useState<string[]>(['The Cure', "Don't Believe It", 'Hot in NY', 'Sofia']);
+  const [playing, setPlaying] = useState(false);
+  const [currIdx, setCurrIdx] = useState(0);
+  const [undoStack, setUndoStack] = useState<string[][]>([]);
+  const [redoStack, setRedoStack] = useState<string[][]>([]);
+  const [customSong, setCustomSong] = useState('');
+
+  const isPalindrome =
+    playlist.length > 0 &&
+    playlist.every((s, i) => s === playlist[playlist.length - 1 - i]);
+
+  const mutate = (next: string[]) => {
+    setUndoStack((u) => [...u, playlist]);
+    setRedoStack([]);
+    setPlaylist(next);
+    setCurrIdx(0);
+  };
+
+  const handleAdd = () => {
+    const candidate =
+      customSong.trim() ||
+      EXTRA_SONGS.find((s) => !playlist.includes(s)) ||
+      `Track #${playlist.length + 1}`;
+    mutate([candidate, ...playlist]);
+    setCustomSong('');
+  };
+
+  const handleUndo = () => {
+    if (undoStack.length === 0 || playing) return;
+    const prev = undoStack[undoStack.length - 1];
+    setRedoStack((r) => [...r, playlist]);
+    setUndoStack((u) => u.slice(0, -1));
+    setPlaylist(prev);
+  };
+
+  const handleRedo = () => {
+    if (redoStack.length === 0 || playing) return;
+    const next = redoStack[redoStack.length - 1];
+    setUndoStack((u) => [...u, playlist]);
+    setRedoStack((r) => r.slice(0, -1));
+    setPlaylist(next);
+  };
+
+  return (
+    <div className="demo-box">
+      <div className="demo-header mono">
+        <span>INTERACTIVE · ENDLESSLL + ARRAYDEQUE</span>
+        <span className={`demo-badge ${playing ? 'badge-ok' : 'badge-warn'}`}>
+          {playing ? `PLAYING: ${playlist[currIdx]}` : `STOPPED · ${playlist.length} SONGS`}
+        </span>
+      </div>
+
+      {/* Playback controls */}
+      <div className="demo-tabs">
+        <button
+          className={`demo-tab mono ${playing ? 'is-active' : ''}`}
+          disabled={playlist.length === 0}
+          onClick={() => {
+            if (!playing) {
+              setCurrIdx(0);
+              setPlaying(true);
+            } else {
+              setPlaying(false);
+            }
+          }}
+        >
+          {playing ? <Square size={11} /> : <Play size={11} />}
+          {playing ? 'Stop' : 'Play'}
+        </button>
+
+        <button
+          className="demo-tab mono"
+          disabled={!playing || playlist.length === 0}
+          onClick={() => setCurrIdx((i) => (i + 1) % playlist.length)}
+        >
+          <SkipForward size={11} /> Next (Wraps)
+        </button>
+
+        <button
+          className="demo-tab mono"
+          disabled={!playing || playlist.length === 0}
+          onClick={() => setCurrIdx(Math.floor(Math.random() * playlist.length))}
+        >
+          <Shuffle size={11} /> Random
+        </button>
+
+        <button
+          className="demo-tab mono"
+          disabled={playing || playlist.length === 0}
+          onClick={() => mutate([...playlist].reverse())}
+          title={playing ? 'Stop playback to edit playlist' : 'O(1)-space in-place reverse'}
+        >
+          <ArrowLeftRight size={11} /> Reverse
+        </button>
+
+        <button
+          className="demo-tab mono"
+          disabled={playing || undoStack.length === 0}
+          onClick={handleUndo}
+        >
+          <Undo2 size={11} /> Undo ({undoStack.length})
+        </button>
+
+        <button
+          className="demo-tab mono"
+          disabled={playing || redoStack.length === 0}
+          onClick={handleRedo}
+        >
+          <Redo2 size={11} /> Redo ({redoStack.length})
+        </button>
+      </div>
+
+      {/* Add song bar (disabled while playing, matching StaticQuackify spec) */}
+      <div className="quack-add-row">
+        <input
+          type="text"
+          className="quack-input mono"
+          placeholder={playing ? 'Stop playback to add/edit songs…' : 'Song title (adds to top)…'}
+          value={customSong}
+          disabled={playing}
+          onChange={(e) => setCustomSong(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && !playing && handleAdd()}
+        />
+        <button className="demo-tab mono is-active" disabled={playing} onClick={handleAdd}>
+          <Plus size={12} /> addSong()
+        </button>
+      </div>
+
+      {/* Playlist nodes showing endless wrap */}
+      <div className="quack-list">
+        {playlist.map((song, idx) => {
+          const isCurr = playing && idx === currIdx;
+          return (
+            <div key={`${song}-${idx}`} className={`quack-node ${isCurr ? 'is-curr' : ''}`}>
+              <span className="mono quack-idx">{idx === 0 ? 'HEAD' : `#${idx}`}</span>
+              <span className="quack-song">{song}</span>
+              {!playing && (
+                <button
+                  className="quack-del"
+                  onClick={() => mutate(playlist.filter((_, i) => i !== idx))}
+                  aria-label={`Remove ${song}`}
+                >
+                  <Trash2 size={12} />
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="demo-note">
+        isPalindrome(): <strong>{isPalindrome ? 'true' : 'false'}</strong> · Edits lock during
+        playback and record into the ArrayDeque undo/redo stack.
+      </p>
     </div>
   );
 }

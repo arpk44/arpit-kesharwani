@@ -19,6 +19,7 @@ import {
   PROFILE,
   PROJECTS,
   ProjectItem,
+  SKILLS_INDEX,
   TrackId,
 } from './data/profile';
 import { Navbar } from './components/Navbar';
@@ -42,7 +43,7 @@ const TRACK_FILTERS: { id: TrackId | 'all'; label: string }[] = [
 const SECTION_IDS = ['experience', 'projects', 'life', 'resume', 'contact'];
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [activeSection, setActiveSection] = useState('experience');
   const [activeTrack, setActiveTrack] = useState<TrackId | 'all'>('all');
   const [expandedExp, setExpandedExp] = useState<string | null>(null);
@@ -144,7 +145,7 @@ export default function App() {
         <section id="experience" className="section container">
           <div className="section-head">
             <h2 className="section-title">Experience</h2>
-            <span className="section-note mono">Work, research &amp; leadership</span>
+            <span className="section-note mono">Work, research, and leadership</span>
           </div>
 
           <div className="exp-list">
@@ -189,6 +190,14 @@ export default function App() {
                 </article>
               );
             })}
+          </div>
+          <div className="skills-index">
+            {SKILLS_INDEX.map((row) => (
+              <div key={row.label} className="skills-row">
+                <span className="skills-cat mono">{row.label}</span>
+                <span className="skills-val">{row.items}</span>
+              </div>
+            ))}
           </div>
         </section>
 
