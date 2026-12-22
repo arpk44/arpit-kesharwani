@@ -29,6 +29,8 @@ import { CertLogo, OrgLogo } from './components/BrandLogos';
 import { DjDeck } from './components/DjDeck';
 import { MusicDrawer } from './components/MusicDrawer';
 import { TravelDrawer } from './components/TravelDrawer';
+import { PhotoCollage, PhotoLightbox } from './components/PhotoCollage';
+import { PhotoSlot } from './data/photos';
 
 const TRACK_FILTERS: { id: TrackId | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -45,6 +47,7 @@ export default function App() {
   const [activeTrack, setActiveTrack] = useState<TrackId | 'all'>('all');
   const [expandedExp, setExpandedExp] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<PhotoSlot | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [travelOpen, setTravelOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -296,10 +299,10 @@ export default function App() {
               <span className="life-kicker mono">
                 <Users size={12} /> CAMPUS
               </span>
-              <h3 className="life-card-title">Student government</h3>
+              <h3 className="life-card-title">Student gov &amp; consulting</h3>
               <p className="life-card-note">
-                Former Class of ’25 SGA President, now on the Georgia Tech SGA Accelerator
-                planning fundraisers &amp; 500+ student events.
+                FreshGA member &amp; GT SGA Accelerator (planning 500+ student events), plus
+                Undergraduate Consulting Club @ GT (UCC).
               </p>
             </div>
           </div>
@@ -324,6 +327,17 @@ export default function App() {
 
         {/* ACTUAL UPLOADED RESUME PDF */}
         <ResumeSection />
+
+        {/* PHOTO FRAME STRIP (now placed below Resume) */}
+        <section id="photos" className="section container">
+          <div className="section-head">
+            <h2 className="section-title">Snapshots</h2>
+            <span className="section-note mono">Click any photo to zoom</span>
+          </div>
+          <div className="snapshots-wrap">
+            <PhotoCollage onOpenPhoto={setSelectedPhoto} />
+          </div>
+        </section>
 
         {/* FOOTER / CONTACT */}
         <footer id="contact" className="footer-wrap container">
@@ -373,6 +387,7 @@ export default function App() {
 
       <MusicDrawer open={musicOpen} onClose={() => setMusicOpen(false)} />
       <TravelDrawer open={travelOpen} onClose={() => setTravelOpen(false)} />
+      <PhotoLightbox photo={selectedPhoto} onClose={() => setSelectedPhoto(null)} />
     </div>
   );
 }

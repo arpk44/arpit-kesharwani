@@ -2,7 +2,7 @@ import { Mail, Linkedin, Github, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import { PROFILE } from '../data/profile';
 import { HERO_PHOTO, PhotoSlot } from '../data/photos';
-import { PhotoCollage, PhotoLightbox, resolvePhotoUrl } from './PhotoCollage';
+import { PhotoLightbox, resolvePhotoUrl } from './PhotoCollage';
 
 interface HeroProps {
   onNavigate: (sectionId: string) => void;
@@ -86,10 +86,6 @@ export function Hero({ onNavigate }: HeroProps) {
             </div>
           </button>
         </div>
-      </div>
-
-      <div className="hero-gallery fade-up delay-1">
-        <PhotoCollage onOpenPhoto={setActivePhoto} />
       </div>
 
       <PhotoLightbox photo={activePhoto} onClose={() => setActivePhoto(null)} />

@@ -333,132 +333,125 @@ export function ConveyorFactoryDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. WaddleWorks — Graph Routing & MST Visualizer                            */
+/* 3. Enterprise Network Lab — 1 Router, 2 Switches, 1 WAP, 2 PCs, 1 Printer  */
 /* -------------------------------------------------------------------------- */
 
-const GRAPH_NODES: Record<string, { x: number; y: number; tag?: string }> = {
-  A: { x: 46, y: 68, tag: 'Start' },
-  B: { x: 140, y: 30, tag: 'Tunnel' },
-  C: { x: 245, y: 30, tag: 'Tunnel' },
-  D: { x: 140, y: 112, tag: 'Roundabout' },
-  E: { x: 245, y: 112, tag: 'Bridge' },
-  F: { x: 334, y: 68, tag: 'Dest' },
+type PingScenario = 'pc1-printer' | 'wap-pc2' | 'guest-corp';
+
+const NET_NODES: Record<string, { x: number; y: number; label: string; sub: string }> = {
+  R1: { x: 190, y: 26, label: 'Router R1', sub: '10.0.0.1' },
+  SW1: { x: 96, y: 80, label: 'Switch 1', sub: 'VLAN 10' },
+  SW2: { x: 284, y: 80, label: 'Switch 2', sub: 'VLAN 20' },
+  PC1: { x: 42, y: 138, label: 'PC-1', sub: '.10.12' },
+  PRT: { x: 146, y: 138, label: 'Printer', sub: '.10.50' },
+  PC2: { x: 234, y: 138, label: 'PC-2', sub: '.20.14' },
+  WAP: { x: 338, y: 138, label: 'WAP', sub: 'Wi-Fi' },
 };
 
-const GRAPH_EDGES = [
-  { u: 'A', v: 'B', w: 1 },
-  { u: 'B', v: 'C', w: 1 },
-  { u: 'C', v: 'F', w: 2 },
-  { u: 'A', v: 'D', w: 10 },
-  { u: 'D', v: 'E', w: 8 },
-  { u: 'E', v: 'F', w: 9 },
-  { u: 'B', v: 'D', w: 6 },
-  { u: 'C', v: 'E', w: 5 },
+const NET_LINKS: [string, string][] = [
+  ['R1', 'SW1'],
+  ['R1', 'SW2'],
+  ['SW1', 'PC1'],
+  ['SW1', 'PRT'],
+  ['SW2', 'PC2'],
+  ['SW2', 'WAP'],
 ];
 
-type GraphMode = 'dijkstra' | 'avoid' | 'mst';
+const PING_ROUTES: Record<
+  PingScenario,
+  { label: string; activeLinks: string[]; status: string; ok: boolean; detail: string }
+> = {
+  'pc1-printer': {
+    label: 'PC-1 → Printer',
+    activeLinks: ['SW1-PC1', 'SW1-PRT'],
+    status: '2ms · ALLOWED',
+    ok: true,
+    detail: 'Same-VLAN L2 switching through Switch 1 delivers print jobs directly in 2 ms.',
+  },
+  'wap-pc2': {
+    label: 'Wi-Fi → PC-1 (Routed)',
+    activeLinks: ['SW2-WAP', 'R1-SW2', 'R1-SW1', 'SW1-PC1'],
+    status: '6ms · INTER-VLAN OK',
+    ok: true,
+    detail: 'Router R1 routes authorized traffic between VLAN 20 (WAP) and VLAN 10 (PC-1).',
+  },
+  'guest-corp': {
+    label: 'Guest Wi-Fi → Printer',
+    activeLinks: ['SW2-WAP', 'R1-SW2'],
+    status: 'DROPPED · ACL DENY',
+    ok: false,
+    detail: 'Router firewall ACL blocks untrusted guest Wi-Fi from reaching corporate VLAN 10.',
+  },
+};
 
-export function WaddleWorksDemo() {
-  const [mode, setMode] = useState<GraphMode>('avoid');
+export function NetworkTopologyDemo() {
+  const [scenario, setScenario] = useState<PingScenario>('wap-pc2');
+  const current = PING_ROUTES[scenario];
 
-  const activeEdges: Record<GraphMode, string[]> = {
-    dijkstra: ['A-B', 'B-C', 'C-F'],
-    avoid: ['A-D', 'D-E', 'E-F'],
-    mst: ['A-B', 'B-C', 'C-F', 'C-E', 'B-D'],
-  };
-
-  const summaries: Record<GraphMode, { stat: string; detail: string }> = {
-    dijkstra: {
-      stat: 'COST 4 · 2 TUNNELS',
-      detail: 'Fastest raw duration (A→B→C→F), but cuts through two restricted tunnels.',
-    },
-    avoid: {
-      stat: 'COST 27 · 1 AVOIDED',
-      detail: 'Multi-objective route (A→D→E→F) minimizes bad intersections before breaking ties by duration.',
-    },
-    mst: {
-      stat: 'WEIGHT 15 / 42 (64% SAVED)',
-      detail: 'Kruskal’s MST with Union-Find keeps every node connected using minimum total edge weight.',
-    },
-  };
-
-  const isEdgeActive = (u: string, v: string) =>
-    activeEdges[mode].includes(`${u}-${v}`) || activeEdges[mode].includes(`${v}-${u}`);
+  const isLinkActive = (a: string, b: string) =>
+    current.activeLinks.includes(`${a}-${b}`) || current.activeLinks.includes(`${b}-${a}`);
 
   return (
     <div className="demo-box">
       <div className="demo-header mono">
-        <span>CONCEPT VISUAL · GRAPH OPTIMIZER</span>
-        <span className="demo-badge badge-ok">{summaries[mode].stat}</span>
+        <span>INTERACTIVE · PACKET ROUTE SIMULATOR</span>
+        <span className={`demo-badge ${current.ok ? 'badge-ok' : 'badge-warn'}`}>
+          {current.status}
+        </span>
       </div>
 
       <div className="demo-tabs">
-        <button
-          className={`demo-tab mono ${mode === 'dijkstra' ? 'is-active' : ''}`}
-          onClick={() => setMode('dijkstra')}
-        >
-          Dijkstra (Fastest)
-        </button>
-        <button
-          className={`demo-tab mono ${mode === 'avoid' ? 'is-active' : ''}`}
-          onClick={() => setMode('avoid')}
-        >
-          Avoid Tunnels
-        </button>
-        <button
-          className={`demo-tab mono ${mode === 'mst' ? 'is-active' : ''}`}
-          onClick={() => setMode('mst')}
-        >
-          Kruskal MST
-        </button>
+        {(Object.keys(PING_ROUTES) as PingScenario[]).map((key) => (
+          <button
+            key={key}
+            className={`demo-tab mono ${scenario === key ? 'is-active' : ''}`}
+            onClick={() => setScenario(key)}
+          >
+            {PING_ROUTES[key].label}
+          </button>
+        ))}
       </div>
 
       <div className="graph-svg-wrap">
-        <svg viewBox="0 0 380 144" className="graph-svg" role="img" aria-label="Interactive graph path diagram">
-          {GRAPH_EDGES.map((e) => {
-            const p1 = GRAPH_NODES[e.u];
-            const p2 = GRAPH_NODES[e.v];
-            const active = isEdgeActive(e.u, e.v);
-            const mx = (p1.x + p2.x) / 2;
-            const my = (p1.y + p2.y) / 2;
+        <svg viewBox="0 0 380 172" className="graph-svg" role="img" aria-label="Enterprise network topology diagram">
+          {NET_LINKS.map(([a, b]) => {
+            const p1 = NET_NODES[a];
+            const p2 = NET_NODES[b];
+            const active = isLinkActive(a, b);
             return (
-              <g key={`${e.u}-${e.v}`}>
-                <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className={`g-edge ${active ? 'is-active' : ''}`} />
-                <circle cx={mx} cy={my} r={8.5} className="g-weight-bg" />
-                <text x={mx} y={my + 3.5} textAnchor="middle" className="g-weight mono">{e.w}</text>
-              </g>
+              <line
+                key={`${a}-${b}`}
+                x1={p1.x}
+                y1={p1.y}
+                x2={p2.x}
+                y2={p2.y}
+                className={`g-edge ${active ? (current.ok ? 'is-active' : 'is-blocked') : ''}`}
+              />
             );
           })}
 
-          {Object.entries(GRAPH_NODES).map(([id, pos]) => {
-            const isTunnel = pos.tag === 'Tunnel';
-            const isEndpoint = id === 'A' || id === 'F';
-            return (
-              <g key={id}>
-                <circle
-                  cx={pos.x}
-                  cy={pos.y}
-                  r={15}
-                  className={`g-node ${isEndpoint ? 'is-end' : ''} ${mode === 'avoid' && isTunnel ? 'is-warn' : ''}`}
-                />
-                <text x={pos.x} y={pos.y + 4} textAnchor="middle" className="g-label mono">{id}</text>
-                {pos.tag && (
-                  <text
-                    x={pos.x}
-                    y={pos.y < 60 ? pos.y - 20 : pos.y + 26}
-                    textAnchor="middle"
-                    className="g-sub mono"
-                  >
-                    {pos.tag.toUpperCase()}
-                  </text>
-                )}
-              </g>
-            );
-          })}
+          {Object.entries(NET_NODES).map(([id, n]) => (
+            <g key={id}>
+              <rect
+                x={n.x - 32}
+                y={n.y - 14}
+                width="64"
+                height="28"
+                rx="6"
+                className={`net-node ${id === 'R1' ? 'is-router' : ''}`}
+              />
+              <text x={n.x} y={n.y - 1} textAnchor="middle" className="net-title mono">
+                {n.label}
+              </text>
+              <text x={n.x} y={n.y + 9} textAnchor="middle" className="net-sub mono">
+                {n.sub}
+              </text>
+            </g>
+          ))}
         </svg>
       </div>
 
-      <p className="demo-note">{summaries[mode].detail}</p>
+      <p className="demo-note">{current.detail}</p>
     </div>
   );
 }

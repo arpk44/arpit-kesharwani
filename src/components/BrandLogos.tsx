@@ -23,6 +23,7 @@ export function OrgLogo({ id }: { id: string }) {
     case 'secure-hw-lab':
     case 'sys-sec-lab':
     case 'gt-sga':
+    case 'gt-ucc':
       return (
         <div className="org-logo logo-transparent" aria-label="Georgia Tech logo">
           <img src={logoUrl('gt.png')} alt="Georgia Tech" className="org-logo-img img-gt" />

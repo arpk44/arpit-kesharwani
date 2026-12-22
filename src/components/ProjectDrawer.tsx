@@ -5,7 +5,7 @@ import {
   DiscoBerryDemo,
   EventideDemo,
   FraudEngineDemo,
-  WaddleWorksDemo,
+  NetworkTopologyDemo,
 } from './InteractiveDemos';
 
 interface ProjectDrawerProps {
@@ -93,8 +93,8 @@ export function ProjectDrawer({
           {project.demoType === 'fraud' && <FraudEngineDemo />}
           {project.demoType === 'conveyor' && <ConveyorFactoryDemo />}
           {project.demoType === 'eventide' && <EventideDemo />}
-          {project.demoType === 'graph' && <WaddleWorksDemo />}
           {project.demoType === 'discoberry' && <DiscoBerryDemo />}
+          {project.demoType === 'network' && <NetworkTopologyDemo />}
 
           {project.youtubeId && (
             <div className="drawer-video-block">

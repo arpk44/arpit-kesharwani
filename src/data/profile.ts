@@ -25,7 +25,7 @@ export interface ProjectItem {
   problem: string;
   architecture: string[];
   outcomes: string[];
-  demoType?: 'fraud' | 'conveyor' | 'graph' | 'eventide' | 'discoberry';
+  demoType?: 'fraud' | 'conveyor' | 'eventide' | 'discoberry' | 'network';
   diagramLabel: string;
   devpostUrl?: string;
   youtubeId?: string;
@@ -212,17 +212,32 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'gt-sga',
-    company: 'Georgia Tech SGA',
-    role: 'Member · Accelerator',
+    company: 'Georgia Tech SGA · FreshGA',
+    role: 'FreshGA Member & SGA Accelerator',
     location: 'Atlanta, GA',
     dates: 'Sep 2025 – Present',
     kind: 'leadership',
     impact:
-      '1 of 25 selected — helped organize fundraisers and Spring Final Stand for 500+ students.',
+      '1 of 25 selected for SGA Accelerator & FreshGA — helped organize fundraisers and Spring Final Stand for 500+ students.',
     bullets: [
+      'Active member of FreshGA and 1 of 25 students selected for the SGA Accelerator.',
       'Supported 3+ fundraisers and coordinated programming, food, marketing, and logistics for campus events serving 500+ Georgia Tech students.',
     ],
-    tags: ['Student Gov', '500+ Students'],
+    tags: ['FreshGA', 'Student Gov', '500+ Students'],
+  },
+  {
+    id: 'gt-ucc',
+    company: 'Undergraduate Consulting Club @ GT',
+    role: 'Member · UCC',
+    location: 'Atlanta, GA',
+    dates: '2025 – Present',
+    kind: 'leadership',
+    impact:
+      'Applying structured problem-solving, market sizing, and tech strategy frameworks across client-style case competitions.',
+    bullets: [
+      'Collaborating with Georgia Tech peers on structured case analysis, market benchmarking, and executive strategy presentations.',
+    ],
+    tags: ['Consulting', 'Strategy', 'Case Analysis'],
   },
 ];
 
@@ -324,34 +339,60 @@ export const PROJECTS: ProjectItem[] = [
     youtubeId: '3Ega8s71x74',
   },
   {
-    id: 'waddleworks',
-    title: 'WaddleWorks Graph Engine',
-    subtitle: 'Mutable graph library, 5 classic algorithms & multi-objective city router.',
-    context: 'Systems & Algorithms',
+    id: 'daledb',
+    title: 'DaleDB',
+    subtitle: 'In-memory time-series database built with custom AVL trees, hash maps & LRU eviction.',
+    context: 'Systems & Data Structures',
     date: 'Fall 2026',
     tracks: ['systems'],
     metrics: [
-      { label: 'Algorithms', value: '5' },
-      { label: 'Road/Wire Add', value: 'O(1)' },
-      { label: 'Route Solver', value: 'O(|R| log |R|)' },
-      { label: 'Grid Cost', value: 'MST Optimal' },
+      { label: 'Point Query', value: 'O(log r)' },
+      { label: 'Range Scan', value: 'O(r)' },
+      { label: 'Indexes', value: 'AVL + HashMap' },
+      { label: 'Eviction', value: 'LRU k-Ponds' },
     ],
-    stack: ['Java', 'Graphs', 'Union-Find', 'JUnit'],
-    diagramLabel: 'Algorithms',
+    stack: ['Java', 'AVL Tree', 'HashMap', 'JUnit'],
+    diagramLabel: 'Database Engine',
     overview:
-      'Three-part graph engine modeling city road networks and electrical grids with strict asymptotic runtime guarantees.',
+      'Engineered an indexed time-series record store from scratch using self-balancing AVL trees and a custom linear-probing HashMap — supporting fast point lookups, timestamp range queries, LRU eviction, and event-stream analytics.',
     problem:
-      'City planning queries juggle competing goals: minimum hops, avoiding restricted intersections before duration, and cutting redundant wiring.',
+      'Time-ordered telemetry requires both fast key-timestamp inserts and sorted range scans without relying on built-in map libraries.',
     architecture: [
-      'Mutable weighted undirected adjacency-list graph + Union-Find (path compression & union by rank) with O(1) root tracking.',
-      'Implemented BFS, recursive DFS, Dijkstra’s shortest path, Prim’s MST, and Kruskal’s MST.',
-      'Multi-objective freight router (calculateRoute) minimizing avoided intersection types before breaking ties by duration in O(|R| log |R|).',
-      'Optimal power-site selection and Kruskal grid consolidation returning exact fraction of wire saved.',
+      'Custom HashMap mapping partition IDs to self-balancing AVL trees for O(log r) inserts, deletes, and point lookups.',
+      'In-order bounded traversal supporting O(r) inclusive timestamp range queries in O(log r) auxiliary space.',
+      'Sweep-line peak concurrent occupancy tracker, frequency analytics, report merging, and LRU eviction.',
     ],
     outcomes: [
-      'Verified edge cases across JUnit suites while meeting worst-case complexity targets.',
+      'Met strict worst-case runtime and space bounds across every database operation with full JUnit test coverage.',
     ],
-    demoType: 'graph',
+  },
+  {
+    id: 'quackify',
+    title: 'Quackify',
+    subtitle: 'Reversible circular-list music queue engine with O(1) playback & ArrayDeque undo/redo.',
+    context: 'Systems & Audio',
+    date: 'Fall 2026',
+    tracks: ['systems'],
+    metrics: [
+      { label: 'Playback Ops', value: 'O(1)' },
+      { label: 'Reverse Space', value: 'O(1)' },
+      { label: 'History', value: 'Undo / Redo' },
+      { label: 'Backing', value: 'Circular DLL' },
+    ],
+    stack: ['Java', 'Linked List', 'ArrayDeque', 'JUnit'],
+    diagramLabel: 'Queue Engine',
+    overview:
+      'Built a deterministic playlist and playback engine backed by a custom reversible circular doubly-linked list and a circular ArrayDeque for full structural undo/redo.',
+    problem:
+      'Music queues need instant next/play transitions, order-preserving undo/redo after edits, and zero-allocation playlist reversal.',
+    architecture: [
+      'Custom EndlessLinkedList powering O(1) play, stop, nextSong, and top-of-queue insertion.',
+      'O(1) auxiliary-space playlist reversal plus ArrayDeque-backed structural undo/redo and palindrome checks.',
+      'Seeded random jump mode preserving sequential playback order after jumping.',
+    ],
+    outcomes: [
+      'Delivered responsive queue mutations and reversible playback verified by comprehensive JUnit edge-case tests.',
+    ],
   },
   {
     id: 'discoberry',
@@ -385,29 +426,31 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'enterprise-network',
     title: 'Enterprise Network Lab',
-    subtitle: 'Segmented corporate topology with VLANs, static routing, ACLs & firewalls.',
+    subtitle: '2 switches, 1 router, 1 WAP, 2 PCs & 1 printer wired with VLANs, DHCP & firewall ACLs.',
     context: 'Security & Networking',
     date: 'Jan 2024',
     tracks: ['security'],
     metrics: [
-      { label: 'Isolation', value: 'Multi-VLAN' },
-      { label: 'Controls', value: 'Firewall + ACL' },
-      { label: 'Routing', value: 'DHCP + Static' },
-      { label: 'Inspection', value: 'Wireshark' },
+      { label: 'Infra', value: '1 Router · 2 Switches' },
+      { label: 'Endpoints', value: '2 PCs · Printer · WAP' },
+      { label: 'Security', value: 'VLANs + ACLs' },
+      { label: 'Analysis', value: 'Wireshark' },
     ],
-    stack: ['Cisco Packet Tracer', 'Wireshark', 'VLANs', 'Linux'],
+    stack: ['Cisco Packet Tracer', 'Wireshark', 'VLANs', 'DHCP', 'ACLs'],
     diagramLabel: 'Network Sec',
     overview:
-      'Simulated corporate IT environment isolating Linux/Windows VMs, routers, switches, WAPs, and servers.',
+      'Designed and configured a multi-segment enterprise network connecting 2 switches, 1 router, 1 wireless access point (WAP), 2 workstations, and 1 shared printer — enabling reliable cross-device communication alongside strict VLAN isolation.',
     problem:
-      'Flat networks let a single compromised device move laterally across an entire organization.',
+      'Getting wired PCs, wireless clients, and shared peripherals (like printers) to communicate across separate network segments requires accurate trunking, routing, and least-privilege firewall rules.',
     architecture: [
-      'Multi-VLAN subnetting separating corporate, guest, and server subnets behind ACLs and firewalls.',
-      'Packet-level Wireshark inspection confirming least-privilege isolation.',
+      'Wired 2 managed switches and 1 WAP into a central router using router-on-a-stick subinterfaces and static/DHCP addressing.',
+      'Configured VLANs, gateway routing, and printer IP reservations so both workstations and wireless devices reach the shared printer seamlessly.',
+      'Enforced firewall policies and ACLs to isolate unauthorized cross-segment traffic, verified end-to-end with Wireshark packet captures.',
     ],
     outcomes: [
-      'Enforced subnet isolation while maintaining authorized cross-segment services.',
+      'Achieved reliable multi-device communication across wired and wireless endpoints while enforcing strict subnet segmentation.',
     ],
+    demoType: 'network',
   },
 ];
 
